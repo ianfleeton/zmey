@@ -1,12 +1,13 @@
 <% cache website, expires_in: 30.minutes do -%>
-<% url = website.url -%>
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 <% @collections.each do |collection| -%>
-<% collection.each do |page| -%>
+<% collection.each do |record| -%>
 <url>
-  <loc><%= page.url %></loc>
-  <lastmod><%= Time.now.strftime("%Y-%m-%d") %></lastmod>
+  <loc><%= record.url %></loc>
+<% if record.updated_at -%>
+  <lastmod><%= record.updated_at.to_date.iso8601 %></lastmod>
+<% end -%>
   <changefreq>monthly</changefreq>
 </url>
 <% end -%>
@@ -14,7 +15,6 @@
 <% @other_urls.each do |other_url| -%>
 <url>
   <loc><%= other_url %></loc>
-  <lastmod><%= Time.now.strftime("%Y-%m-%d") %></lastmod>
   <changefreq>monthly</changefreq>
 </url>
 <% end -%>

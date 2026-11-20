@@ -12,6 +12,7 @@ class ProductsController < ApplicationController
       @title = @product.page_title.presence || "#{@product.name} at #{website.name}"
       @description = @product.meta_description
       @no_index = !@product.active?
+      @canonical_url = @product.url
     elsif @product
       not_found
     else

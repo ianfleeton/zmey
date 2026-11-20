@@ -32,6 +32,14 @@ class Page < ApplicationRecord
 
   scope :visible, -> { where(visible: true) }
 
+  # Pages to list in the XML sitemap: visible, indexable pages that aren't
+  # shortcuts. Top-level pages are navigation containers, so they're left out.
+  def self.sitemap
+    visible
+      .where(no_index: false, canonical_page_id: nil)
+      .where.not(parent_id: nil)
+  end
+
   nilify_blanks only: [:extra]
 
   def active_product_placements

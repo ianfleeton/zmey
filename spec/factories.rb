@@ -156,7 +156,7 @@ FactoryBot.define do
   end
 
   factory :page do
-    name { "Page Name" }
+    sequence(:name) { |n| "Page Name #{n}" }
     sequence(:title) { |n| "Page Title #{n}" }
     sequence(:slug) { |n| "page-#{n}" }
     description { "Meta description..." }

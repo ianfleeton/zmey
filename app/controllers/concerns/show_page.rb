@@ -40,6 +40,7 @@ module ShowPage
     @description = @page.description
     @no_follow = @page.no_follow
     @no_index = @page.no_index || !@page.visible?
+    @canonical_url = @page.url
     render "pages/show", layout: !request.xhr?
   end
 

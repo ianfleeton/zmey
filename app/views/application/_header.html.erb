@@ -8,6 +8,9 @@
     <%= csp_meta_tag %>
     <meta name="description" content="<%= @description %>">
     <%= robots_meta_tag(index: !@no_index, follow: !@no_follow) %>
+<% if @canonical_url -%>
+    <link rel="canonical" href="<%= @canonical_url %>">
+<% end -%>
     <%= stylesheet_link_tag("screen", media: "screen", "data-turbolinks-track": "reload") %>
     <%= javascript_importmap_tags %>
     <%= render("shared/google_analytics_code") %>
