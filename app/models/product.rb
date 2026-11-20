@@ -4,6 +4,15 @@ class Product < ApplicationRecord
 
   validates_presence_of :name, :sku
   validates_uniqueness_of :sku
+
+  SLUG_FORMAT = /\A[a-z0-9]+(-[a-z0-9]+)*\z/
+  before_validation :generate_slug, if: -> { slug.blank? }
+  validates :slug, presence: true, uniqueness: {case_sensitive: false},
+    length: {maximum: 191}
+  validates :slug, format: {
+    with: SLUG_FORMAT,
+    message: "can only contain lowercase letters, numbers and single hyphens"
+  }, allow_blank: true
   validates_presence_of :image, unless: proc { |p| p.image_id.nil? }
   validates :google_description, length: {maximum: 5000}
   validates :meta_description, length: {maximum: 255}
@@ -175,11 +184,7 @@ class Product < ApplicationRecord
   end
 
   def path
-    "/products/" + to_param
-  end
-
-  def slug
-    "products/" + to_param
+    "/product/" + slug
   end
 
   def url
@@ -263,6 +268,18 @@ class Product < ApplicationRecord
   end
 
   private
+
+  # Sets a slug from the name, adding a number if it's already taken.
+  def generate_slug
+    base = name.to_s.parameterize.presence || "product"
+    candidate = base
+    n = 1
+    while Product.where.not(id: id).exists?(slug: candidate)
+      n += 1
+      candidate = "#{base}-#{n}"
+    end
+    self.slug = candidate
+  end
 
   # Returns a relatedness score between 0 and 1.
   # <tt>orders_count</tt> is the number of orders in which the first product is

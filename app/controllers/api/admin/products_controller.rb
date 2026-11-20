@@ -50,6 +50,7 @@ class Api::Admin::ProductsController < Api::Admin::AdminController
       :image_id,
       :meta_description, :name,
       :page_title, :price,
+      :slug,
       :pricing_method,
       :rrp,
       :sku,

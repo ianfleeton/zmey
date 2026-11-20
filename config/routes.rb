@@ -238,11 +238,13 @@ Rails.application.routes.draw do
 
   resources :permutations
 
-  resources :products, only: [:show] do
+  resources :products, only: [] do
     collection do
       get 'google_data_feed'
     end
   end
+  # Old product URLs (/products/<id>-<name>) redirect to /product/<slug>.
+  get "products/:id" => "products#redirect_old_url"
 
   resources :customer_sessions do
     collection do

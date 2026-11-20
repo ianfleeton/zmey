@@ -2,6 +2,37 @@ require "rails_helper"
 require_relative "shared_examples/extra_attributes_shared"
 
 RSpec.describe Product, type: :model do
+  describe "slug" do
+    it "is generated from the name" do
+      expect(FactoryBot.create(:product, name: "Blue Widget").slug).to eq "blue-widget"
+    end
+
+    it "gets a number when the name's slug is taken" do
+      FactoryBot.create(:product, name: "Blue Widget")
+      expect(FactoryBot.create(:product, name: "Blue Widget").slug).to eq "blue-widget-2"
+    end
+
+    it "keeps a slug that is given" do
+      expect(FactoryBot.create(:product, slug: "custom").slug).to eq "custom"
+    end
+
+    it "rejects slashes and capitals" do
+      expect(FactoryBot.build(:product, slug: "a/b")).not_to be_valid
+      expect(FactoryBot.build(:product, slug: "Abc")).not_to be_valid
+    end
+
+    it "must be unique" do
+      FactoryBot.create(:product, slug: "taken")
+      expect(FactoryBot.build(:product, slug: "taken")).not_to be_valid
+    end
+  end
+
+  describe "#path" do
+    it "uses the slug" do
+      expect(FactoryBot.build(:product, slug: "blue-widget").path).to eq "/product/blue-widget"
+    end
+  end
+
   before(:each) do
     @product = Product.new(price: 1.0)
   end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_18_140000) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_20_090000) do
   create_table "additional_products", force: :cascade do |t|
     t.integer "additional_product_id", null: false
     t.datetime "created_at", precision: nil
@@ -511,12 +511,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_18_140000) do
     t.decimal "rrp", precision: 10, scale: 3
     t.decimal "shipping_supplement", precision: 10, scale: 3, default: "0.0", null: false
     t.string "sku", default: "", null: false
-    t.string "slug"
+    t.string "slug", null: false
     t.boolean "submit_to_google", default: true, null: false
     t.integer "tax_type", default: 1, null: false
     t.datetime "updated_at", precision: nil
     t.decimal "weight", precision: 10, scale: 3, default: "0.0", null: false
-    t.index ["slug"], name: "index_products_on_slug"
+    t.index ["slug"], name: "index_products_on_slug", unique: true
   end
 
   create_table "quantity_prices", force: :cascade do |t|

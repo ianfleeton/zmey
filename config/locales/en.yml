@@ -222,6 +222,7 @@ en:
         allow_fractional_quantity: "Allow fractional quantity to be ordered"
         oversize: "Oversize"
         save: "Save"
+        slug_help: "The product's web address: /product/your-slug. Leave blank to make one from the name. Changing it breaks existing links."
       index:
         export: "Export"
     shipments:

@@ -3,6 +3,8 @@ json.product do
   json.href api_admin_product_url(@product)
   json.sku @product.sku
   json.name @product.name
+  json.slug @product.slug
+  json.url @product.url
   json.price @product.price
   json.weight @product.weight
   if @product.image

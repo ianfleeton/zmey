@@ -81,6 +81,7 @@ class Admin::ProductsController < Admin::AdminController
       :google_description,
       :google_product_category, :google_title, :image_id,
       :meta_description, :mpn, :name,
+      :slug,
       :oversize,
       :page_title,
       :price,

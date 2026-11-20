@@ -13,6 +13,8 @@
 
   = form.text_field :name, required: true
 
+  = form.text_field :slug, help: t('.slug_help')
+
   = form.text_field :price
 
   = form.collection_select :pricing_method, Product::PRICE_CALCULATORS, :first, :first
