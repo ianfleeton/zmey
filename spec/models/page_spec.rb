@@ -44,6 +44,20 @@ RSpec.describe Page, type: :model do
     expect(page.errors[:parent_id]).to include "cannot be a child"
   end
 
+  describe "changing the slug" do
+    it "records the old slug in slug history" do
+      page = FactoryBot.create(:page, slug: "old")
+      page.update!(slug: "new")
+      expect(SlugHistory.pluck(:slug, :page_id)).to eq [["old", page.id]]
+    end
+
+    it "does not record history when the slug is unchanged" do
+      page = FactoryBot.create(:page)
+      page.update!(title: "Something else")
+      expect(SlugHistory.count).to eq 0
+    end
+  end
+
   describe "#url" do
     it "returns a full URL using the first website setting URL" do
       FactoryBot.create(:website)

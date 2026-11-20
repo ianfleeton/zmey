@@ -28,7 +28,7 @@ class Page < ApplicationRecord
 
   # Active Record callbacks
   before_save :cache_name_with_ancestors
-  before_update :record_slug_history
+  after_update :record_slug_history
 
   scope :visible, -> { where(visible: true) }
 
@@ -150,6 +150,6 @@ class Page < ApplicationRecord
   private
 
   def record_slug_history
-    SlugHistory.add(self) if slug_changed?
+    SlugHistory.add(self) if slug_previously_changed?
   end
 end
