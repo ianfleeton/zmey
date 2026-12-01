@@ -103,7 +103,23 @@ class ApplicationController < ActionController::Base
   end
 
   def not_found
+    record_not_found
     render "not_found", formats: [:html], status: 404
+  end
+
+  NOT_FOUND_IGNORED_PREFIXES = ["/admin", "/api/", "/administrators"].freeze
+
+  # Logs storefront 404s for the admin not found report. When rendered by
+  # ErrorsController, the original path and method are in the request headers.
+  def record_not_found
+    method = request.get_header("action_dispatch.original_request_method") || request.request_method
+    path = request.get_header("action_dispatch.original_path") || request.path
+    return unless method.in?(%w[GET HEAD])
+    return if path.start_with?(*NOT_FOUND_IGNORED_PREFIXES)
+
+    NotFoundPath.record(path: path, referer: request.referer)
+  rescue => e
+    Rails.logger.error("Could not record 404 for #{path}: #{e.class}: #{e.message}")
   end
 
   def initialize_page_defaults

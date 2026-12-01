@@ -1,0 +1,54 @@
+<% content_for :title, t(".heading") %>
+
+<%= page_header t(".heading") %>
+
+<p><%= t(".intro", days: NotFoundPath::MAX_AGE.in_days.to_i) %></p>
+
+<% if @not_found_paths.empty? %>
+  <p><%= t(".none") %></p>
+<% else %>
+  <p>
+    <%= t(".sort_by") %>
+    <% {"hits" => t(".most_hits"), "recent" => t(".most_recent")}.each do |key, label| %>
+      <% if @sort == key %>
+        <strong><%= label %></strong>
+      <% else %>
+        <%= link_to label, admin_not_found_paths_path(sort: key) %>
+      <% end %>
+    <% end %>
+  </p>
+
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th><%= t(".path") %></th>
+        <th><%= t(".hits") %></th>
+        <th><%= t(".last_referer") %></th>
+        <th><%= t(".first_seen") %></th>
+        <th><%= t(".last_seen") %></th>
+        <th><span class="visually-hidden"><%= t(".actions") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @not_found_paths.each do |not_found_path| %>
+        <tr>
+          <td class="not-found-path"><code><%= not_found_path.path %></code></td>
+          <td><%= not_found_path.hit_count %></td>
+          <td><%= not_found_path.last_referer %></td>
+          <td><%= l not_found_path.created_at, format: :short %></td>
+          <td><%= l not_found_path.last_seen_at, format: :short %></td>
+          <td>
+            <%= link_to t(".add_redirect"), admin_slug_histories_path(slug: not_found_path.slug), class: "btn btn-outline-secondary" %>
+            <%= delete_button([:admin, not_found_path]) %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <%= will_paginate @not_found_paths %>
+
+  <%= button_to t(".clear_all"), destroy_all_admin_not_found_paths_path,
+        method: :delete, class: "btn btn-outline-danger",
+        form: {data: {"turbo-confirm": t(".clear_all_confirm")}} %>
+<% end %>

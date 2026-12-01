@@ -99,6 +99,9 @@ Rails.application.routes.draw do
     resources :shipping_table_rows
     resources :shipping_zones, except: [:show]
     resources :slug_histories, only: [:index, :create, :destroy]
+    resources :not_found_paths, only: [:index, :destroy] do
+      delete :destroy_all, on: :collection
+    end
 
     resources :users do
       resources :addresses, shallow: true

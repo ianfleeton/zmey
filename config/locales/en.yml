@@ -140,6 +140,27 @@ en:
         class_name: "What kind of data do you want to import?"
         heading: "Import Data from a CSV File"
         import: "Import"
+    not_found_paths:
+      destroy:
+        dismissed: "Dismissed."
+      destroy_all:
+        cleared: "Cleared."
+      index:
+        actions: "Actions"
+        add_redirect: "Add redirect"
+        clear_all: "Clear all"
+        clear_all_confirm: "Clear every not found path?"
+        first_seen: "First seen"
+        heading: "Not found (404) pages"
+        hits: "Hits"
+        intro: "Storefront addresses that returned 404. Add a redirect for any that should point at an existing page. Paths not requested for %{days} days are removed automatically."
+        last_referer: "Last referrer"
+        last_seen: "Last seen"
+        most_hits: "Most hits"
+        most_recent: "Most recent"
+        none: "No 404s have been recorded."
+        path: "Path"
+        sort_by: "Sort by:"
     offline_payment_methods:
       create:
         flash:
@@ -348,6 +369,8 @@ en:
     admin:
       extras: "Extras"
       import: "Import"
+      not_found_paths: "Not found (404) pages"
+      redirects: "Redirects"
       sign_out: "Sign Out"
   login: Sign In
   logout: Logout

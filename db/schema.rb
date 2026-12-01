@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_20_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_01_185350) do
   create_table "additional_products", force: :cascade do |t|
     t.integer "additional_product_id", null: false
     t.datetime "created_at", precision: nil
@@ -278,6 +278,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_090000) do
     t.integer "max_daily_orders", default: 0, null: false
     t.string "name", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "not_found_paths", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "hit_count", default: 0, null: false
+    t.string "last_referer"
+    t.datetime "last_seen_at", null: false
+    t.string "path", null: false
+    t.datetime "updated_at", null: false
+    t.index ["last_seen_at"], name: "index_not_found_paths_on_last_seen_at"
+    t.index ["path"], name: "index_not_found_paths_on_path", unique: true
   end
 
   create_table "offline_payment_methods", force: :cascade do |t|

@@ -7,7 +7,9 @@ module Admin
     end
 
     def create
-      SlugHistory.create!(slug_history_params)
+      slug_history = SlugHistory.create!(slug_history_params)
+      # The path now redirects, so it no longer needs attention.
+      NotFoundPath.where(path: "/#{slug_history.slug}").delete_all
       redirect_to admin_slug_histories_path, notice: "Added."
     end
 

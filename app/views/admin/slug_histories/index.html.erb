@@ -7,7 +7,7 @@
 </p>
 
 <%= bootstrap_form_for([:admin, SlugHistory.new]) do |f| %>
-  <%= f.text_field :slug, placeholder: "some-page-name" %>
+  <%= f.text_field :slug, value: params[:slug], placeholder: "some-page-name" %>
   <%= f.collection_select :page_id, Page.all.sort_by { |p| p.name_with_ancestors }, :id, :name_with_ancestors, {include_blank: "-- No page --"} %>
   <p><%= f.submit class: "btn btn-primary" %></p>
 <% end %>

@@ -46,6 +46,8 @@ html lang="en"
                 = t(".extras")
               .dropdown-menu aria-labelledby="extrasDropdown"
                 = link_to t(".import"), admin_import_index_path, class: "dropdown-item"
+                = link_to t(".redirects"), admin_slug_histories_path, class: "dropdown-item"
+                = link_to t(".not_found_paths"), admin_not_found_paths_path, class: "dropdown-item"
           ul.nav.navbar-nav.navbar-right
             = link_to "<i class='far fa-sign-out'></i>".html_safe, destroy_administrator_session_path, method: :delete, title: t(".sign_out"), class: "dropdown-item"
     .container-fluid
