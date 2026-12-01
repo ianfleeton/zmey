@@ -8,6 +8,10 @@ Bundler.require(*Rails.groups)
 
 module Zmey
   class Application < Rails::Application
+    # Render error pages, including 404s the router can't match, through
+    # ErrorsController so they use the site's layout.
+    config.exceptions_app = routes
+
     # Please, add to the `ignore` list any other `lib` subdirectories that do
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.

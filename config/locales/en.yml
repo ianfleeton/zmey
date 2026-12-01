@@ -333,6 +333,16 @@ en:
       title: "Password reset | %{website}"
     password_set:
       title: "Missing password | %{website}"
+  error_pages:
+    home: "Go to the home page"
+    message_400: "Your browser sent a request we couldn't understand. Please go back and try again."
+    message_406: "We can't provide this page in a format your browser accepts."
+    message_422: "We couldn't accept that change. If you were filling in a form, please go back, reload the page and try again."
+    message_500: "Something went wrong on our side. Please try again shortly."
+    title_400: "Bad request"
+    title_406: "Not acceptable"
+    title_422: "Change rejected"
+    title_500: "Something went wrong"
   forgot_your_password: Forgotten your password?
   layouts:
     admin:

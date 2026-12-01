@@ -106,10 +106,6 @@ class ApplicationController < ActionController::Base
     render "not_found", formats: [:html], status: 404
   end
 
-  def render_error(exception)
-    render file: "#{Rails.root}/public/500", layout: false, status: 500
-  end
-
   def initialize_page_defaults
     @blog = nil
     @description = website.name

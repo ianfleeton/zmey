@@ -302,6 +302,10 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  # Error pages, rendered by config.exceptions_app.
+  match "/:status", to: "errors#show", via: :all,
+    constraints: {status: Regexp.union(ErrorsController::STATUSES.map(&:to_s))}
+
   SLUG_CONSTRAINTS = {slug: /[-a-zA-Z0-9_\/\.]*/}
   get "product/:slug" => "products#show", constraints: SLUG_CONSTRAINTS
   get ':slug' => 'pages#show', as: :slug, constraints: SLUG_CONSTRAINTS
