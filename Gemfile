@@ -63,6 +63,7 @@ gem "mission_control-jobs"
 
 # Use Active Storage variant
 gem "image_processing", "~> 2.2"
+gem "ruby-vips", "~> 2.2"
 
 # Deploy this application anywhere as a Docker container [https://kamal-deploy.org]
 gem "kamal", require: false
