@@ -1,0 +1,17 @@
+= page_header t('.heading', order_number: @order.order_number)
+
+- if @cancellation.errors[:base].any?
+  .alert.alert-danger
+    - @cancellation.errors[:base].each do |message|
+      p= message
+
+= bootstrap_form_with model: @cancellation, scope: :order_cancellation, url: admin_order_cancellation_path(@order) do |f|
+  - if @cancellation.refundable?
+    p= t('.refund', amount: formatted_gbp_price(@cancellation.refund_amount))
+    = f.select :refund_method, OfflinePaymentMethod.order(:name).pluck(:name), { prompt: t('.choose_method') }, required: true, label: t('.refund_method')
+  - else
+    p= t('.nothing_paid')
+  = f.check_box :notify_customer, label: t('.notify_customer')
+  .btn-group
+    = link_to t('.back'), edit_admin_order_path(@order), class: 'btn btn-outline-secondary'
+    = f.submit t('.cancel_order'), class: 'btn btn-danger'

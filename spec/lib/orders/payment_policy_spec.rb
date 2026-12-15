@@ -1,8 +1,8 @@
 require "rails_helper"
 
 RSpec.describe Orders::PaymentPolicy do
-  def policy(outstanding:, paid:)
-    order = instance_double(Order, outstanding_payment_amount: outstanding, amount_paid: paid)
+  def policy(outstanding:, paid:, canceled: false)
+    order = instance_double(Order, outstanding_payment_amount: outstanding, amount_paid: paid, canceled?: canceled)
     Orders::PaymentPolicy.new(order)
   end
 
@@ -13,6 +13,10 @@ RSpec.describe Orders::PaymentPolicy do
 
   it "allows no payment when the order is overpaid" do
     expect(policy(outstanding: -5, paid: 55).max_payment).to eq 0
+  end
+
+  it "allows only refunds on a cancelled order" do
+    expect(policy(outstanding: 30, paid: 0, canceled: true).max_payment).to eq 0
   end
 
   it "adds an error and returns false for a disallowed amount" do

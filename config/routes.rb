@@ -51,6 +51,8 @@ Rails.application.routes.draw do
         post 'mark_unprocessed'
         get 'record_sales_conversion'
       end
+
+      resource :cancellation, only: [:new, :create], module: :orders
     end
 
     resources :order_comments, except: [:show]

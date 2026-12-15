@@ -1,0 +1,11 @@
+<%= @order.billing_full_name %>
+
+Your order <%= @order.order_number %> at <%= @website.name %> has been cancelled.
+<% if @refund.positive? -%>
+
+We have refunded <%= formatted_gbp_price(@refund) %>. Depending on your bank, it can take a few working days to reach your account.
+<% end -%>
+
+If you have any questions, please reply to this email.
+
+<%= @website.name %>

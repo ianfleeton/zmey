@@ -41,6 +41,18 @@ class OrderNotifier < ActionMailer::Base
     )
   end
 
+  # Tells the customer their order has been cancelled.
+  def cancellation(website, order)
+    @website = website
+    @order = order
+    @refund = -order.payments.where(accepted: true).where("amount < 0").order(:id).last&.amount.to_d
+    mail(
+      to: order.email_address,
+      subject: "#{website.name}: order #{order.order_number} cancelled",
+      from: website.email_address
+    )
+  end
+
   # Tells the customer about a refund, recorded as a negative payment.
   def payment_refund(website, order, payment)
     @website = website

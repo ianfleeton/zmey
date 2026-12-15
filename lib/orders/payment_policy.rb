@@ -10,7 +10,10 @@ module Orders
       @order = order
     end
 
+    # Cancelled orders can only be refunded.
     def max_payment
+      return 0 if order.canceled?
+
       [order.outstanding_payment_amount, 0].max
     end
 

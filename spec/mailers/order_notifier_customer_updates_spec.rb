@@ -11,3 +11,14 @@ RSpec.describe OrderNotifier, "#payment_refund" do
     expect(mail.body.encoded).to include "12.50 GBP"
   end
 end
+
+RSpec.describe OrderNotifier, "#cancellation" do
+  it "tells the customer the order was cancelled and refunded" do
+    website = FactoryBot.create(:website)
+    order = FactoryBot.create(:order)
+    Payment.create!(order: order, amount: -15, accepted: true, service_provider: "Cheque")
+    mail = OrderNotifier.cancellation(website, order)
+    expect(mail.subject).to include "#{order.order_number} cancelled"
+    expect(mail.body.encoded).to include "refunded 15.00 GBP"
+  end
+end
