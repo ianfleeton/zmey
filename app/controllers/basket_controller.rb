@@ -5,6 +5,8 @@ class BasketController < ApplicationController
 
   limit_submissions only: :save_and_email, to: 5, within: 15.minutes
 
+  rescue_from Basket::ItemLimitReached, with: :item_limit_reached
+
   layout "basket_checkout"
 
   before_action :update_shipping_class, only: [:update]
@@ -35,7 +37,10 @@ class BasketController < ApplicationController
       redirect_to(go_back_to) && return
     end
 
-    @basket.add(product, feature_selections, quantity)
+    unless @basket.add(product, feature_selections, quantity)
+      redirect_to go_back_to, notice: I18n.t("controllers.basket.too_many_of_item", max: BasketItem::MAX_QUANTITY)
+      return
+    end
     add_additional_products
 
     flash[:notice] = "Added to basket."
@@ -56,8 +61,10 @@ class BasketController < ApplicationController
   #   <input type="text" name="qty[1]" value="0">
   #   <input type="text" name="qty[2]" value="3">
   def add_update_multiple
-    if params[:qty].is_a?(Hash)
-      @basket.set_product_quantities(params[:qty])
+    if params[:qty].is_a?(ActionController::Parameters)
+      # Keys are product IDs and values quantities; both are converted before
+      # use, so no attributes are mass-assigned.
+      @basket.set_product_quantities(params[:qty].to_unsafe_h)
     end
     if request.xhr?
       @basket.reload
@@ -153,6 +160,15 @@ class BasketController < ApplicationController
   end
 
   protected
+
+  def item_limit_reached
+    notice = I18n.t("controllers.basket.item_limit_reached", max: Basket::MAX_ITEMS)
+    if request.xhr?
+      render json: {error: notice}, status: :unprocessable_entity
+    else
+      redirect_to basket_path, notice: notice
+    end
+  end
 
   def add_coupon_to_session(coupon)
     if session[:coupons].nil?

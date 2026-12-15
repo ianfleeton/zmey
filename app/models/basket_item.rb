@@ -1,5 +1,8 @@
 class BasketItem < ApplicationRecord
-  validates_numericality_of :quantity, greater_than: 0
+  MAX_QUANTITY = 10_000
+
+  validates_numericality_of :quantity, greater_than: 0,
+    less_than_or_equal_to: MAX_QUANTITY
 
   belongs_to :basket, inverse_of: :basket_items, touch: true
   belongs_to :product

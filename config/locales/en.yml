@@ -498,6 +498,8 @@ en:
     basket:
       enter_coupon:
         applied: "Your coupon has been applied to your basket."
+      item_limit_reached: "Your basket can hold up to %{max} different items. Please contact us if you need to order more."
+      too_many_of_item: "You can order up to %{max} of an item. Please contact us if you need more."
       load:
         basket_loaded: "Welcome back. Your saved basket has been loaded."
         invalid_basket: "That basket could not be found."

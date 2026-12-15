@@ -1,6 +1,13 @@
 class Basket < ApplicationRecord
   NEXT_DISCOUNT_TRIGGER_VALUE = 20
 
+  # The most lines a basket can hold. Keeps bots and mistakes from building
+  # baskets too big to price, check out or show.
+  MAX_ITEMS = 75
+
+  # Raised when adding a line to a basket that already has MAX_ITEMS.
+  class ItemLimitReached < StandardError; end
+
   # basket items are destroyed so that their feature selections can be cleaned up
   has_many :basket_items, inverse_of: :basket, dependent: :destroy
   has_one :order, dependent: :nullify
@@ -34,6 +41,7 @@ class Basket < ApplicationRecord
     if item
       item.quantity += quantity
     else
+      protect_item_limit!
       item = BasketItem.new(
         basket_id: id,
         product_id: product.id,
@@ -63,6 +71,7 @@ class Basket < ApplicationRecord
           item.quantity = quantity
           item.save
         else
+          protect_item_limit!
           BasketItem.create(basket_id: id, product_id: product_id, quantity: quantity)
         end
       end
@@ -209,5 +218,10 @@ class Basket < ApplicationRecord
 
   def to_product_id(product)
     product.instance_of?(Product) ? product.id : product
+  end
+
+  # Uses >= in case the limit is lowered while baskets are over it.
+  def protect_item_limit!
+    raise ItemLimitReached if basket_items.count >= MAX_ITEMS
   end
 end
