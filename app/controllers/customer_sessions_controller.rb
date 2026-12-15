@@ -57,12 +57,13 @@ class CustomerSessionsController < ApplicationController
 
   # Ends the current session.
   #
-  # If +redirect_to+ param is set then the user is redirected to this URL,
-  # otherwise the user is redirected back to the sign in page.
+  # If +redirect_to+ param is set to a URL on this site then the user is
+  # redirected there, otherwise the user is redirected back to the sign in
+  # page. Other sites are ignored so the link can't send people elsewhere.
   def destroy
     reset_customer_session
     flash[:notice] = "Logged out successfully"
-    redirect_to params[:redirect_to] || {action: "new"}
+    redirect_to url_from(params[:redirect_to]) || {action: "new"}
   end
 
   # Ends the current session using the HTTP GET method.
