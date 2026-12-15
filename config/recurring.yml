@@ -2,8 +2,8 @@ production:
   send_emails:
     class: SendEmailsJob
     schedule: every 5 minutes
-  purge_old_baskets:
-    command: "Basket.old.destroy_all"
+  prune_baskets:
+    command: "Basket.prune"
     schedule: every hour
   prune_not_found_paths:
     command: "NotFoundPath.prune"

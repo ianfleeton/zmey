@@ -85,12 +85,6 @@ class BasketController < ApplicationController
     end
   end
 
-  def purge_old
-    Basket.purge_old
-    flash[:notice] = "Old baskets purged."
-    redirect_to basket_path
-  end
-
   def enter_coupon
     discount = Discount.find_by(coupon: params[:coupon_code].upcase)
     if discount.nil?

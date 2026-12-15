@@ -14,8 +14,24 @@ class Basket < ApplicationRecord
 
   before_create :generate_token
 
-  def self.old
-    where("updated_at < ?", 90.days.ago)
+  # Baskets untouched for this long are deleted.
+  MAX_AGE = 90.days
+  # Empty baskets, which every new visitor gets, are deleted sooner.
+  MAX_EMPTY_AGE = 1.day
+
+  def self.prunable
+    where(updated_at: ...MAX_AGE.ago)
+      .or(where(updated_at: ...MAX_EMPTY_AGE.ago).where.not(id: BasketItem.select(:basket_id)))
+  end
+
+  # Deletes old baskets. Returns the number deleted.
+  def self.prune
+    count = 0
+    prunable.find_each do |basket|
+      basket.destroy
+      count += 1
+    end
+    count
   end
 
   # Updates user-related details from the given hash and saves the basket.
@@ -178,10 +194,6 @@ class Basket < ApplicationRecord
     supplement = 0.0
     basket_items.each { |i| supplement += i.product.shipping_supplement * i.quantity }
     supplement
-  end
-
-  def self.purge_old(age = 1.month)
-    destroy_all(["created_at < ?", Time.now - age])
   end
 
   def generate_token

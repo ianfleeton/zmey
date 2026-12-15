@@ -1,6 +1,33 @@
 require "rails_helper"
 
 RSpec.describe Basket, type: :model do
+  describe ".prune" do
+    include ActiveSupport::Testing::TimeHelpers
+
+    def basket_with_item
+      FactoryBot.create(:basket_item).basket
+    end
+
+    it "deletes empty baskets after a day and others after 90 days" do
+      empty_old = FactoryBot.create(:basket, updated_at: 2.days.ago)
+      empty_new = FactoryBot.create(:basket)
+      full_old = basket_with_item.tap { |b| b.update_columns(updated_at: 91.days.ago) }
+      full_recent = basket_with_item.tap { |b| b.update_columns(updated_at: 2.days.ago) }
+
+      expect(Basket.prune).to eq 2
+      expect(Basket.all).to contain_exactly(empty_new, full_recent)
+      expect(Basket.exists?(empty_old.id) || Basket.exists?(full_old.id)).to be false
+      expect(BasketItem.where(basket_id: full_old.id)).to be_empty
+    end
+
+    it "detaches orders from the baskets it deletes" do
+      basket = FactoryBot.create(:basket, updated_at: 2.days.ago)
+      order = FactoryBot.create(:order, basket: basket)
+      Basket.prune
+      expect(order.reload.basket_id).to be_nil
+    end
+  end
+
   describe "#update_details" do
     it "sets email, mobile, name, phone, shipping_class_id from details hash" do
       basket = FactoryBot.build(:basket)
