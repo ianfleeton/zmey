@@ -30,7 +30,7 @@ table.table.table-bordered
         = line.product_name
         - if line.feature_descriptions.present?
           br
-          small= raw nl2br(line.feature_descriptions)
+          small= nl2br(line.feature_descriptions)
       td.qty= line.quantity
       td.shipped= form_for [:admin, line] do |f|
         = f.text_field :shipped

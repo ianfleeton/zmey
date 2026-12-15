@@ -30,7 +30,9 @@ RSpec.describe "Orders", type: :request do
         double(
           Order,
           id: 1, payment_received?: false, payment_on_account?: false,
-          quote?: false, pay_by_phone?: true, needs_shipping_quote?: false
+          quote?: false, pay_by_phone?: true, needs_shipping_quote?: false,
+          order_lines: [], zero_rated?: false, shipping_amount: 0,
+          line_total_net: 0, vat_total: 0, total_gross: 0
         ).as_null_object
       end
       before do
@@ -52,7 +54,9 @@ RSpec.describe "Orders", type: :request do
         double(
           Order,
           id: 1, payment_received?: false, payment_on_account?: false,
-          quote?: false, pay_by_phone?: false, needs_shipping_quote?: true
+          quote?: false, pay_by_phone?: false, needs_shipping_quote?: true,
+          order_lines: [], zero_rated?: false, shipping_amount: 0,
+          line_total_net: 0, vat_total: 0, total_gross: 0
         ).as_null_object
       end
       before do
@@ -74,6 +78,22 @@ RSpec.describe "Orders", type: :request do
     context "when signed in" do
       before do
         allow_any_instance_of(OrdersController).to receive(:current_user).and_return(current_user)
+      end
+
+      it "lists the order lines in a table" do
+        order = FactoryBot.create(:order, user_id: current_user.id)
+        FactoryBot.create(:order_line, order: order, product_name: "Blue Widget",
+          product_price: 5, quantity: 2, feature_descriptions: "Colour: blue\nSize: <b>L</b>")
+
+        get "/orders/#{order.id}"
+
+        expect(response.body).not_to include "table#basketTable"
+        assert_select "table#basketTable tbody tr" do
+          assert_select "td.qty", text: "2"
+          assert_select "td.description", text: /Blue Widget/
+          assert_select "td.description br", count: 2
+          assert_select "td.description b", count: 0
+        end
       end
 
       context "when order belongs to user" do

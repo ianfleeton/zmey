@@ -49,42 +49,47 @@
 <% end %>
 
 <h3>Your order</h3>
-    table#basketTable.basket-table.product-table
-      thead
-        tr
-          th.qty align="center" Qty
-          th.description align="left" Product Description
-          th.price align="right" Price (each)
-          th.price align="right" Total
-      tbody
-        - order.order_lines.each do |line|
-          tr
-            td.qty align="center"
-              = line.quantity.to_i
-            td.description align="left"
-              = "#{line.product_brand} #{line.product_name}"
-              - if line.feature_descriptions.present?
-                br
-                = raw nl2br(tidy_cutting_instructions(line))
-            td.price align="right"
-              = formatted_price(line.product_price)
-            td.price align="right"
-              = formatted_price(line.line_total_net)
-      tfoot
-        tr
-          td#basketUpdate rowspan="5" colspan="2" valign="top" align="left"
-          th class="price" align="right" Sub Total
-          th class="price" align="right"= formatted_price(order.line_total_net)
-        tr
-          th class="price" align="right" Delivery
-          th class="price" align="right"= delivery_amount_description(order)
-        tr
-          th class="price" align="right"
-            - if order.zero_rated?
-              | VAT (zero-rated)
-            -  else
-              | VAT (20%)
-          th class="price" align="right"= formatted_price(order.vat_total)
-        tr
-          th class="price" align="right" Order Total</th>
-          th class="price" align="right"= formatted_price(order.total_gross)
+<table id="basketTable" class="basket-table product-table">
+  <thead>
+    <tr>
+      <th class="qty" align="center">Qty</th>
+      <th class="description" align="left">Product Description</th>
+      <th class="price" align="right">Price (each)</th>
+      <th class="price" align="right">Total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% order.order_lines.each do |line| %>
+      <tr>
+        <td class="qty" align="center"><%= number_with_precision(line.quantity, precision: 3, strip_insignificant_zeros: true) %></td>
+        <td class="description" align="left">
+          <%= "#{line.product_brand} #{line.product_name}".strip %>
+          <% if line.feature_descriptions.present? %>
+            <br><%= nl2br(line.feature_descriptions) %>
+          <% end %>
+        </td>
+        <td class="price" align="right"><%= formatted_price(line.product_price) %></td>
+        <td class="price" align="right"><%= formatted_price(line.line_total_net) %></td>
+      </tr>
+    <% end %>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td rowspan="4" colspan="2"></td>
+      <th class="price" align="right">Sub Total</th>
+      <th class="price" align="right"><%= formatted_price(order.line_total_net) %></th>
+    </tr>
+    <tr>
+      <th class="price" align="right">Delivery</th>
+      <th class="price" align="right"><%= delivery_amount_description(order) %></th>
+    </tr>
+    <tr>
+      <th class="price" align="right"><%= order.zero_rated? ? "VAT (zero-rated)" : "VAT (20%)" %></th>
+      <th class="price" align="right"><%= formatted_price(order.vat_total) %></th>
+    </tr>
+    <tr>
+      <th class="price" align="right">Order Total</th>
+      <th class="price" align="right"><%= formatted_price(order.total_gross) %></th>
+    </tr>
+  </tfoot>
+</table>

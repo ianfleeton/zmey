@@ -96,9 +96,10 @@ module ApplicationHelper
     end
   end
 
-  # Converts newlines to <br> HTML tags. Text is HTML sanitised.
+  # Converts newlines to <br> HTML tags. The text is escaped and the result is
+  # HTML safe, so it can be output directly.
   def nl2br(text)
-    h(text).tr("\r", "").gsub("\n", "<br>")
+    safe_join(text.to_s.delete("\r").split("\n", -1), tag.br)
   end
 
   # Returns <tt>true</tt> if the current page is the home page.
