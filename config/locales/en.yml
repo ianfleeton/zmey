@@ -457,6 +457,8 @@ en:
   rate_limited: "Too many attempts. Please wait a few minutes and try again."
 
   controllers:
+    application:
+      invalid_authenticity_token: "Sorry, that form had expired. Please try again."
     account:
       create:
         created: "Your account has been created. A verification email has been sent to your email address. Please follow the link contained within it to complete registration."

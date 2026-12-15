@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   include Shipping
 
   protect_from_forgery with: :exception
+  rescue_from ActionController::InvalidAuthenticityToken, with: :invalid_authenticity_token
 
   helper :all # include all helpers, all the time
 
@@ -100,6 +101,19 @@ class ApplicationController < ActionController::Base
 
   def find_website
     @w = Website.first || Website.new
+  end
+
+  # A form's security token didn't match the session, usually because the
+  # session expired or the form was open in another tab when the customer
+  # signed in or out. Send them back to try again instead of showing an error.
+  def invalid_authenticity_token
+    Rails.logger.info("Invalid authenticity token for #{request.method} #{request.path}")
+    message = I18n.t("controllers.application.invalid_authenticity_token")
+    if request.format.html? && !request.xhr?
+      redirect_back fallback_location: root_path, notice: message
+    else
+      render json: {error: message}, status: :unprocessable_entity
+    end
   end
 
   def not_found
