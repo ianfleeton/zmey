@@ -53,11 +53,7 @@
 <% end %>
 <script>
 function stripeReadyHandler() {
-<% if running_in_production? %>
-  var stripe = Stripe('pk_live_3aVP5sp2kzd6uy7vdnUZ0cQ4');
-<% else %>
-  var stripe = Stripe('pk_test_U9gwyaf9HqONAMOIUN8c0jYF');
-<% end %>
+  var stripe = Stripe('<%= j Rails.application.credentials.stripe_publishable_key %>');
   var elements = stripe.elements();
 
   // Custom styling can be passed to options when creating an Element.

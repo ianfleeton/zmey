@@ -11,9 +11,10 @@ RSpec.describe "checkout/_stripe_payment_intents.html.erb", type: :view do
     assign(:order, FactoryBot.build(:order))
     without_partial_double_verification do
       allow(view).to receive_messages(
-        logged_in?: true, current_user: FactoryBot.build(:user), running_in_production?: false
+        logged_in?: true, current_user: FactoryBot.build(:user)
       )
     end
+    allow(Rails.application.credentials).to receive(:stripe_publishable_key).and_return("pk_test_configured")
     allow_any_instance_of(Payments::StripeCustomer).to receive(:payment_methods).and_return([card])
   end
 
@@ -23,5 +24,11 @@ RSpec.describe "checkout/_stripe_payment_intents.html.erb", type: :view do
       assert_select "input[name=payment_method_id][value=pm_saved]"
       assert_select "button", text: "Pay with visa ending in 4242 expires 12/2030"
     end
+  end
+
+  it "uses the configured publishable key" do
+    render
+    expect(rendered).to include "Stripe('pk_test_configured')"
+    expect(rendered).not_to match(/pk_(live|test)_(?!configured)/)
   end
 end
