@@ -17,7 +17,6 @@ gem "nilify_blanks"
 gem "render_anywhere"
 gem "slim"
 
-gem "whenever", require: false
 
 # Bootstrap for admin area
 gem "bootstrap", "~> 5.3"
