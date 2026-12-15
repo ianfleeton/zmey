@@ -38,7 +38,7 @@ module Orders
     end
 
     def record_discount_use(order)
-      order.discounts.map(&:record_use)
+      order.discount_uses.each(&:record!)
     end
   end
 end

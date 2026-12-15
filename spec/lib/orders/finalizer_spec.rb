@@ -23,26 +23,21 @@ module Orders
         expect(payment.order_id).to eq 123
       end
 
-      it "records discount use" do
-        payment = FactoryBot.build(:payment)
-        discount1 = Discount.new
-        discount2 = Discount.new
-        order = FactoryBot.build_stubbed(:order, id: 123, discounts: [discount1, discount2])
-        allow(Order)
-          .to receive(:matching_new_payment)
-          .with(payment)
-          .and_return(order)
-
-        expect(discount1).to receive(:record_use)
-        expect(discount2).to receive(:record_use)
+      it "records discount uses once, however many payments the order gets" do
+        discount = FactoryBot.create(:discount, uses_remaining: 5)
+        order = FactoryBot.create(:order)
+        order.discount_uses.create!(discount: discount)
+        allow(Order).to receive(:matching_new_payment).and_return(order)
 
         finalizer = Finalizer.new(website)
-        finalizer.finalize_with_payment(payment)
+        2.times { finalizer.finalize_with_payment(FactoryBot.build(:payment)) }
+
+        expect(discount.reload.uses_remaining).to eq 4
       end
 
       context "when the order has received payment and the payment is not a " \
       "PayPal IPN" do
-        let(:order) { instance_double(Order, payment_received?: true, mobile_app?: false, discounts: []).as_null_object }
+        let(:order) { instance_double(Order, payment_received?: true, mobile_app?: false, discount_uses: []).as_null_object }
         let(:payment) do
           instance_double(
             Payment,
@@ -61,7 +56,7 @@ module Orders
 
       context "when the order is placed on a mobile app" do
         let(:order) do
-          instance_double(Order, mobile_app?: true, payment_received?: true, discounts: [])
+          instance_double(Order, mobile_app?: true, payment_received?: true, discount_uses: [])
         end
         let(:payment) { instance_double(Payment).as_null_object }
         it "records a sales conversion" do
@@ -75,7 +70,7 @@ module Orders
 
       context "when the order is not placed on a mobile app" do
         let(:order) do
-          instance_double(Order, mobile_app?: false, payment_received?: true, discounts: [])
+          instance_double(Order, mobile_app?: false, payment_received?: true, discount_uses: [])
         end
         let(:payment) { instance_double(Payment).as_null_object }
         it "does not record a sales conversion" do

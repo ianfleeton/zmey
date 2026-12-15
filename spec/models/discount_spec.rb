@@ -111,25 +111,4 @@ RSpec.describe Discount, type: :model do
       expect(discount.current_percentage_off_order_discounts).to eq [percentage_off_order]
     end
   end
-
-  describe "#record_use" do
-    it "reduces uses remaining by one when uses is a number" do
-      discount = FactoryBot.create(:discount, uses_remaining: 3)
-      discount.record_use
-      expect(discount.uses_remaining).to eq 2
-    end
-
-    it "saves the discount" do
-      discount = FactoryBot.create(:discount, uses_remaining: 3)
-      discount.record_use
-      discount.reload
-      expect(discount.uses_remaining).to eq 2
-    end
-
-    it "leaves uses remaining as nil when nil" do
-      discount = FactoryBot.create(:discount, uses_remaining: nil)
-      discount.record_use
-      expect(discount.uses_remaining).to be_nil
-    end
-  end
 end

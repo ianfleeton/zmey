@@ -37,13 +37,6 @@ class Discount < ApplicationRecord
     has_uses_remaining? && within_valid_dates?
   end
 
-  def record_use
-    if uses_remaining
-      self.uses_remaining -= 1
-      save
-    end
-  end
-
   private
 
   def has_uses_remaining?

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_01_185350) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
   create_table "additional_products", force: :cascade do |t|
     t.integer "additional_product_id", null: false
     t.datetime "created_at", precision: nil
@@ -180,6 +180,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_01_185350) do
     t.datetime "created_at", null: false
     t.bigint "discount_id", null: false
     t.bigint "order_id", null: false
+    t.datetime "recorded_at"
     t.datetime "updated_at", null: false
     t.index ["discount_id"], name: "index_discount_uses_on_discount_id"
     t.index ["order_id"], name: "index_discount_uses_on_order_id"
