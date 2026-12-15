@@ -23,6 +23,15 @@ RSpec.describe "Stripe payment intents", type: :request do
       )
     end
 
+    it "takes a MOTO payment when an administrator enters the card" do
+      sign_in FactoryBot.create(:administrator)
+      allow(Payments::StripeCustomer).to receive(:new).and_return(instance_double(Payments::StripeCustomer, add_payment_method: nil))
+      expect(Payments::StripePaymentIntent).to receive(:new)
+        .with(hash_including(moto: true))
+        .and_return(instance_double(Payments::StripePaymentIntent, error: nil, payment: Payment.new).as_null_object)
+      perform
+    end
+
     context "when customer is using previously saved card" do
       let(:use_saved) { "on" }
       it "attempts to charge the payment method, using customer and " \
@@ -36,7 +45,7 @@ RSpec.describe "Stripe payment intents", type: :request do
           .to receive(:new)
           .with(
             order: order, payment_intent_id: nil, payment_method: "pm_123", idempotency_key: "idem",
-            customer: customer, stored: true
+            customer: customer, stored: true, moto: false
           )
           .and_return(
             instance_double(
@@ -93,7 +102,7 @@ RSpec.describe "Stripe payment intents", type: :request do
           .to receive(:new)
           .with(
             order: order, payment_intent_id: nil, payment_method: "pm_123", customer: customer,
-            idempotency_key: "idem", stored: false
+            idempotency_key: "idem", stored: false, moto: false
           )
           .and_return(intent)
         expect(intent).to receive(:attempt)

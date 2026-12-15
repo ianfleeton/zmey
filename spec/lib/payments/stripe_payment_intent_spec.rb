@@ -66,6 +66,21 @@ module Payments
         end
       end
 
+      it "creates a MOTO payment intent for cards taken by phone" do
+        stub = stub_request(:post, "https://api.stripe.com/v1/payment_intents")
+          .with(body: hash_including(payment_method_options: {card: {moto: "true"}}))
+          .to_return(status: 200, body: response_body, headers: {})
+        order = instance_double(Order, total: 10.55, order_number: "400000", payment_received?: false)
+        intent = Payments::StripePaymentIntent.new(
+          order: order, payment_method: "pm_123", idempotency_key: "idem", moto: true
+        )
+
+        intent.attempt
+
+        expect(stub).to have_been_requested
+        expect(Payment.last.service_provider).to eq "Stripe MOTO"
+      end
+
       it "creates a charge with provided Stripe customer" do
         stub = stub_request(:post, "https://api.stripe.com/v1/payment_intents")
           .with(

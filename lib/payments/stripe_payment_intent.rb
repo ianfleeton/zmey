@@ -11,8 +11,15 @@ module Payments
 
     attr_reader :error, :payment
 
-    def initialize(order:, payment_method:, idempotency_key:, payment_intent_id: nil, payment_intent: nil, customer: nil, stored: false)
+    STRIPE_MOTO = "Stripe MOTO"
+
+    # Set +moto+ for a card an administrator enters for a customer over the
+    # phone (mail order / telephone order). The card holder isn't there to
+    # authenticate, so Stripe exempts it from Strong Customer Authentication.
+    # MOTO must be enabled on the Stripe account.
+    def initialize(order:, payment_method:, idempotency_key:, payment_intent_id: nil, payment_intent: nil, customer: nil, stored: false, moto: false)
       @order = order
+      @moto = moto
       @payment_intent = payment_intent
       @payment_intent_id = payment_intent_id
       @payment_method = payment_method
@@ -28,7 +35,7 @@ module Payments
       ::Stripe::CardError, ::Stripe::InvalidRequestError
     ].freeze
 
-    def attempt(service_provider: "Stripe Web")
+    def attempt(service_provider: default_service_provider)
       return if @order.payment_received?
 
       handling_payment_errors(service_provider) do
@@ -38,7 +45,7 @@ module Payments
 
     # Confirms a payment intent that requires confirmation, such as after the
     # customer completes 3D Secure authentication. On failure #error is set.
-    def confirm(service_provider: "Stripe Web")
+    def confirm(service_provider: default_service_provider)
       handling_payment_errors(service_provider) do
         @payment_intent = ::Stripe::PaymentIntent.confirm(@payment_intent_id, {expand: EXPAND})
       end
@@ -141,10 +148,19 @@ module Payments
           metadata: {
             ignore_webhook: ignore_webhook.to_s
           },
-          expand: EXPAND
+          expand: EXPAND,
+          **moto_options
         },
         idempotency_key: @idempotency_key
       )
+    end
+
+    def moto_options
+      @moto ? {payment_method_options: {card: {moto: true}}} : {}
+    end
+
+    def default_service_provider
+      @moto ? STRIPE_MOTO : "Stripe Web"
     end
 
     def add_order_comment(service_provider:)

@@ -49,7 +49,8 @@ module Payments
         intent = Payments::StripePaymentIntent.new(
           order: @order, payment_method: payment_method, customer: customer,
           payment_intent_id: payment_intent_id,
-          idempotency_key: params[:idempotency_key], stored: stored
+          idempotency_key: params[:idempotency_key], stored: stored,
+          moto: administrator_signed_in?
         )
         intent.attempt
         if (error = intent.error)
