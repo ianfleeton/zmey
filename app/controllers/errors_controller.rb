@@ -7,8 +7,7 @@ class ErrorsController < ApplicationController
   STATUSES = [400, 404, 406, 422, 500].freeze
 
   skip_forgery_protection
-  skip_before_action :protect_staging_website, :protect_private_website,
-    :basket, :set_shipping_amount
+  skip_before_action :protect_staging_website, *STOREFRONT_FILTERS
 
   # The original error may come from the database or a template being broken,
   # so fall back to the static page if the branded one can't be rendered.

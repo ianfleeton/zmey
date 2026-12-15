@@ -18,6 +18,12 @@ class ApplicationController < ActionController::Base
     :website
   )
 
+  # Storefront filters: admin, API and error controllers skip these.
+  STOREFRONT_FILTERS = %i[
+    unverified_user protect_private_website initialize_vat_display basket
+    set_shipping_amount
+  ].freeze
+
   before_action(
     :set_time_zone,
     :website,
