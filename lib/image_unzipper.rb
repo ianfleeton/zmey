@@ -4,8 +4,9 @@ class ImageUnzipper
     zip_path = "#{zip_dir}/#{File.basename(zip_file)}"
     FileUtils.makedirs(zip_dir)
     FileUtils.cp(zip_file, zip_path)
-    # -j junk paths
-    `unzip -j #{zip_path} -d #{zip_dir}`
+    # -j junk paths, -qq quiet. Arguments are passed without a shell, so
+    # characters in the file name can't run commands.
+    system("unzip", "-j", "-qq", zip_path, "-d", zip_dir, exception: true)
     Dir.entries(zip_dir).select { |f| File.file?("#{zip_dir}/#{f}") && image?(f) }.each do |f|
       yield ImageFromZip.new("#{zip_dir}/#{f}")
     end
