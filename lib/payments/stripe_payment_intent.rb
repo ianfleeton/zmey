@@ -4,6 +4,9 @@ module Payments
   # Creates charges to a customer's funding source (identitified by a token)
   # for the total amount of an order using the Stripe payment gateway.
   class StripePaymentIntent
+    # Include the latest charge in responses, to see how the card was used.
+    EXPAND = ["latest_charge"].freeze
+
     STRIPE_WEBHOOK = "Stripe Webhook"
 
     attr_reader :error, :payment
@@ -37,7 +40,7 @@ module Payments
     # customer completes 3D Secure authentication. On failure #error is set.
     def confirm(service_provider: "Stripe Web")
       handling_payment_errors(service_provider) do
-        @payment_intent = ::Stripe::PaymentIntent.confirm(@payment_intent_id)
+        @payment_intent = ::Stripe::PaymentIntent.confirm(@payment_intent_id, {expand: EXPAND})
       end
     end
 
@@ -95,7 +98,7 @@ module Payments
 
     def find_or_create_intent
       if @payment_intent_id
-        ::Stripe::PaymentIntent.retrieve(@payment_intent_id)
+        ::Stripe::PaymentIntent.retrieve({id: @payment_intent_id, expand: EXPAND})
       else
         create_intent(confirm: true, confirmation_method: "manual", ignore_webhook: true)
       end
@@ -137,7 +140,8 @@ module Payments
           # Stripe metadata values are strings -- use #to_s to be explicit
           metadata: {
             ignore_webhook: ignore_webhook.to_s
-          }
+          },
+          expand: EXPAND
         },
         idempotency_key: @idempotency_key
       )
@@ -149,14 +153,18 @@ module Payments
       )
     end
 
+    # Whether the card was in an Apple Pay wallet, from the intent's latest
+    # charge. The charge is expanded in the intents we create, confirm and
+    # retrieve; intents from webhooks only have its id, so it's fetched.
     def apple_pay?
-      if @payment_intent.source
-        @payment_intent.source.tokenization_method == "apple_pay"
-      else
-        @payment_intent.charges.any? { |c| c.payment_method_details&.card&.wallet&.type == "apple_pay" }
-      end
-    rescue NoMethodError
-      false
+      return @apple_pay if defined?(@apple_pay)
+
+      charge = @payment_intent.latest_charge
+      charge = ::Stripe::Charge.retrieve(charge) if charge.is_a?(String)
+      @apple_pay = charge&.to_hash&.dig(:payment_method_details, :card, :wallet, :type) == "apple_pay"
+    rescue ::Stripe::StripeError => e
+      Rails.logger.warn("Could not check #{@payment_intent.id} for Apple Pay: #{e.message}")
+      @apple_pay = false
     end
   end
 end

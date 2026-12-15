@@ -6,7 +6,7 @@ module Payments
   RSpec.describe StripePaymentIntent do
     describe "#attempt" do
       let(:status) { 200 }
-      let(:response_body) { {"id" => "ch_1BoD8YBfGbSkFF2fUTuzh58G", "status" => "succeeded"}.to_json }
+      let(:response_body) { {"id" => "pi_1BoD8YBfGbSkFF2fUTuzh58G", "latest_charge" => nil, "status" => "succeeded"}.to_json }
 
       def stub_stripe
         stub_request(:post, "https://api.stripe.com/v1/payment_intents")
@@ -20,7 +20,8 @@ module Payments
               payment_method: "pm_123",
               metadata: {
                 ignore_webhook: true
-              }
+              },
+              expand: ["latest_charge"]
             }
           )
           .to_return(
@@ -78,7 +79,8 @@ module Payments
               payment_method: "pm_123",
               metadata: {
                 ignore_webhook: true
-              }
+              },
+              expand: ["latest_charge"]
             }
           )
           .to_return(
@@ -121,7 +123,7 @@ module Payments
         expect(JSON.parse(payment.raw_auth_message))
           .to eq JSON.parse(response_body)
         expect(payment.service_provider).to eq "Stripe Web"
-        expect(payment.transaction_id).to eq "ch_1BoD8YBfGbSkFF2fUTuzh58G"
+        expect(payment.transaction_id).to eq "pi_1BoD8YBfGbSkFF2fUTuzh58G"
         expect(payment.stored?).to be_falsey
       end
 
@@ -173,44 +175,22 @@ module Payments
         end
       end
 
-      context "when paid by Apple Pay with direct source" do
-        let(:response_body) {
-          {
-            "id" => "ch_1BoD8YBfGbSkFF2fUTuzh58G",
-            "source" => {
-              "tokenization_method" => "apple_pay"
-            },
-            :status => "succeeded"
-          }.to_json
-        }
-
-        it_behaves_like "an Apple Pay recorder"
-      end
-
-      context "when paid by Apple Pay with card using wallet" do
+      context "when the latest charge used an Apple Pay wallet" do
         let(:response_body) {
           {
             "id" => "pi_1BoD8YBfGbSkFF2fUTuzh58G",
-            :source => nil,
-            "charges" => {
-              "object" => "list",
-              :has_more => false,
-              :total_count => 1,
-              "data" => [
-                {
-                  :id => "ch_1GSkxKBfGbSkFF2fCEzc1fFV",
-                  :object => "charge",
-                  "payment_method_details" => {
-                    "card" => {
-                      "wallet" => {
-                        "apple_pay" => {},
-                        "dynamic_last4" => "4242",
-                        "type" => "apple_pay"
-                      }
-                    }
+            "latest_charge" => {
+              "id" => "ch_1GSkxKBfGbSkFF2fCEzc1fFV",
+              "object" => "charge",
+              "payment_method_details" => {
+                "card" => {
+                  "wallet" => {
+                    "apple_pay" => {},
+                    "dynamic_last4" => "4242",
+                    "type" => "apple_pay"
                   }
                 }
-              ]
+              }
             },
             "status" => "succeeded"
           }.to_json
@@ -371,11 +351,11 @@ module Payments
 
     describe "#confirm" do
       let(:status) { 200 }
-      let(:response_body) { {"id" => "pi_123", "status" => "succeeded"}.to_json }
+      let(:response_body) { {"id" => "pi_123", "latest_charge" => nil, "status" => "succeeded"}.to_json }
       def stub_stripe
         stub_request(:post, "https://api.stripe.com/v1/payment_intents/pi_123/confirm")
           .with(
-            body: {}
+            body: {expand: ["latest_charge"]}
           )
           .to_return(
             status: status,
@@ -420,13 +400,47 @@ module Payments
     end
 
     describe "#create_webhook_payment" do
+      def webhook_intent(latest_charge)
+        ::Stripe::PaymentIntent.construct_from(id: "pi_123", latest_charge: latest_charge)
+      end
+
+      def webhook_payment(payment_intent)
+        order = instance_double(Order, total: BigDecimal("10.55"), order_number: "400000")
+        Payments::StripePaymentIntent.new(
+          order: order, payment_intent: payment_intent, payment_method: nil, idempotency_key: "idem"
+        ).create_webhook_payment
+      end
+
+      it "fetches the latest charge to record an Apple Pay payment" do
+        stub_request(:get, "https://api.stripe.com/v1/charges/ch_123").to_return(
+          body: {
+            id: "ch_123", object: "charge",
+            payment_method_details: {card: {wallet: {type: "apple_pay"}}}
+          }.to_json
+        )
+        expect(webhook_payment(webhook_intent("ch_123")).apple_pay).to be true
+      end
+
+      it "records a card payment without a wallet as not Apple Pay" do
+        stub_request(:get, "https://api.stripe.com/v1/charges/ch_123").to_return(
+          body: {id: "ch_123", object: "charge", payment_method_details: {card: {wallet: nil}}}.to_json
+        )
+        expect(webhook_payment(webhook_intent("ch_123")).apple_pay).to be false
+      end
+
+      it "still records the payment if the charge can't be fetched" do
+        stub_request(:get, "https://api.stripe.com/v1/charges/ch_123")
+          .to_return(status: 500, body: {error: {message: "down"}}.to_json)
+        expect(webhook_payment(webhook_intent("ch_123"))).to have_attributes(apple_pay: false, accepted: true)
+      end
+
       context "when there is no existing payment" do
         it "creates a new payment" do
           order = instance_double(
             Order,
             total: BigDecimal("10.55"), order_number: "400000"
           )
-          payment_intent = double(::Stripe::PaymentIntent, id: "pi_123", source: nil, charges: [], to_s: "{}")
+          payment_intent = double(::Stripe::PaymentIntent, id: "pi_123", latest_charge: nil, to_s: "{}")
           intent = Payments::StripePaymentIntent.new(
             order: order, payment_intent: payment_intent, payment_method: nil, idempotency_key: "idem"
           )
@@ -447,7 +461,7 @@ module Payments
             Order,
             total: BigDecimal("10.55"), order_number: "400000"
           )
-          payment_intent = double(::Stripe::PaymentIntent, id: "pi_123", source: nil, charges: [], to_s: "{}")
+          payment_intent = double(::Stripe::PaymentIntent, id: "pi_123", latest_charge: nil, to_s: "{}")
           intent = Payments::StripePaymentIntent.new(
             order: order, payment_intent: payment_intent, payment_method: nil, idempotency_key: "idem"
           )
