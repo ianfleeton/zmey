@@ -18,8 +18,7 @@ gem "render_anywhere"
 gem "slim"
 
 
-# Bootstrap for admin area
-gem "bootstrap", "~> 5.3"
+# Bootstrap forms for admin area (Bootstrap itself is in vendor/)
 gem "bootstrap_form", "~> 5.6"
 
 # Authentication and related security policies
@@ -72,8 +71,6 @@ gem "thruster", require: false
 
 # Reduces boot times through caching; required in config/boot.rb
 gem "bootsnap", require: false
-
-gem "dartsass-rails"
 
 # CSV parsing and creation
 gem "csv"

@@ -97,8 +97,6 @@ GEM
     bindex (0.8.1)
     bootsnap (1.26.1)
       msgpack (~> 1.5)
-    bootstrap (5.3.8)
-      popper_js (>= 2.11.8, < 3)
     bootstrap-will_paginate (1.0.0)
       will_paginate
     bootstrap_form (5.6.1)
@@ -131,9 +129,6 @@ GEM
     crass (1.0.9)
     csv (3.3.5)
     curb (1.2.2)
-    dartsass-rails (0.5.1)
-      railties (>= 6.0.0)
-      sass-embedded (~> 1.63)
     date (3.6.0)
     debug (1.11.0)
       irb (~> 1.10)
@@ -180,33 +175,6 @@ GEM
       raabro (~> 1.4)
     globalid (1.4.0)
       activesupport (>= 6.1)
-    google-protobuf (4.36.2)
-      bigdecimal
-      rake (~> 13.3)
-    google-protobuf (4.36.2-aarch64-linux-gnu)
-      bigdecimal
-      rake (~> 13.3)
-    google-protobuf (4.36.2-aarch64-linux-musl)
-      bigdecimal
-      rake (~> 13.3)
-    google-protobuf (4.36.2-arm64-darwin)
-      bigdecimal
-      rake (~> 13.3)
-    google-protobuf (4.36.2-x86-linux-gnu)
-      bigdecimal
-      rake (~> 13.3)
-    google-protobuf (4.36.2-x86-linux-musl)
-      bigdecimal
-      rake (~> 13.3)
-    google-protobuf (4.36.2-x86_64-darwin)
-      bigdecimal
-      rake (~> 13.3)
-    google-protobuf (4.36.2-x86_64-linux-gnu)
-      bigdecimal
-      rake (~> 13.3)
-    google-protobuf (4.36.2-x86_64-linux-musl)
-      bigdecimal
-      rake (~> 13.3)
     guard (2.19.1)
       formatador (>= 0.2.4)
       listen (>= 2.7, < 4.0)
@@ -351,7 +319,6 @@ GEM
       base64
       concurrent-ruby (>= 1.1.6)
       mime-types (>= 3.0)
-    popper_js (2.11.8)
     postcode_software (0.0.3)
       nokogiri (~> 1.6)
     pp (0.6.4)
@@ -484,25 +451,6 @@ GEM
     ruby-vips (2.3.0)
       ffi (~> 1.12)
       logger
-    sass-embedded (1.89.0)
-      google-protobuf (~> 4.31)
-      rake (>= 13)
-    sass-embedded (1.89.0-aarch64-linux-gnu)
-      google-protobuf (~> 4.31)
-    sass-embedded (1.89.0-aarch64-linux-musl)
-      google-protobuf (~> 4.31)
-    sass-embedded (1.89.0-arm-linux-gnueabihf)
-      google-protobuf (~> 4.31)
-    sass-embedded (1.89.0-arm-linux-musleabihf)
-      google-protobuf (~> 4.31)
-    sass-embedded (1.89.0-arm64-darwin)
-      google-protobuf (~> 4.31)
-    sass-embedded (1.89.0-x86_64-darwin)
-      google-protobuf (~> 4.31)
-    sass-embedded (1.89.0-x86_64-linux-gnu)
-      google-protobuf (~> 4.31)
-    sass-embedded (1.89.0-x86_64-linux-musl)
-      google-protobuf (~> 4.31)
     securerandom (0.4.1)
     shellany (0.0.1)
     shoulda-matchers (8.0.1)
@@ -623,7 +571,6 @@ DEPENDENCIES
   acts_as_tree
   bcrypt (~> 3.1)
   bootsnap
-  bootstrap (~> 5.3)
   bootstrap-will_paginate
   bootstrap_form (~> 5.6)
   brakeman (~> 8.1)
@@ -631,7 +578,6 @@ DEPENDENCIES
   capybara-playwright-driver
   csv
   curb
-  dartsass-rails
   debug
   devise
   erb_lint
