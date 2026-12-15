@@ -1,0 +1,29 @@
+---
+EnableDefaultLinters: true
+glob: "app/views/**/*.html.erb"
+linters:
+  ErbSafety:
+    enabled: true
+  # Worth doing, but as part of the accessibility work on forms.
+  RequireInputAutocomplete:
+    enabled: false
+  Rubocop:
+    enabled: true
+    rubocop_config:
+      inherit_gem:
+        standard: config/base.yml
+      # Rules that don't suit code split across ERB tags.
+      Layout/InitialIndentation:
+        Enabled: false
+      Layout/LineLength:
+        Enabled: false
+      Layout/TrailingEmptyLines:
+        Enabled: false
+      Layout/TrailingWhitespace:
+        Enabled: false
+      Lint/UselessAssignment:
+        Enabled: false
+      Naming/FileName:
+        Enabled: false
+      Style/FrozenStringLiteralComment:
+        Enabled: false

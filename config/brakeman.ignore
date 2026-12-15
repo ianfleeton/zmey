@@ -1,0 +1,232 @@
+{
+  "ignored_warnings": [
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "03cc99897e20b0788b1fabc7000581ad202492058e7c12699c24d44bfdea6aff",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/concerns/show_page.rb",
+      "line": 50,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(SlugHistory.includes(:page).find_by(:slug => slug).page.path, :status => :moved_permanently)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ShowPage",
+        "method": "redirect_from_slug_history"
+      },
+      "user_input": "SlugHistory.includes(:page).find_by(:slug => slug).page.path",
+      "confidence": "High",
+      "cwe_id": [
+        601
+      ],
+      "note": "Redirects to a page path built from its validated slug, always on this site."
+    },
+    {
+      "warning_type": "File Access",
+      "warning_code": 16,
+      "fingerprint": "0b13da8e25968e7d280e2f07d9f9a48177b6625bddb5fe076d74e8dd3d03f64f",
+      "check_name": "SendFile",
+      "message": "Model attribute used in file name",
+      "file": "app/controllers/images_controller.rb",
+      "line": 10,
+      "link": "https://brakemanscanner.org/docs/warning_types/file_access/",
+      "code": "send_file(Image.sized_path(params[:id], params[:filename]), :disposition => :inline)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ImagesController",
+        "method": "sized_image"
+      },
+      "user_input": "Image.sized_path(params[:id], params[:filename])",
+      "confidence": "Medium",
+      "cwe_id": [
+        22
+      ],
+      "note": "Image.sized_path only accepts filenames matching the size pattern and builds the path itself."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 2,
+      "fingerprint": "4e83ca8acbf46bb058118b8e8433a71f3924e88326978ab82ca944827f072b40",
+      "check_name": "CrossSiteScripting",
+      "message": "Unescaped model attribute",
+      "file": "app/views/orders/_order_details_full.html.erb",
+      "line": 14,
+      "link": "https://brakemanscanner.org/docs/warning_types/cross_site_scripting",
+      "code": "nl2br((Unresolved Model).new.feature_descriptions)",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "OrdersController",
+          "method": "invoice",
+          "line": 36,
+          "file": "app/controllers/orders_controller.rb",
+          "rendered": {
+            "name": "orders/invoice",
+            "file": "app/views/orders/invoice.html.erb"
+          }
+        },
+        {
+          "type": "template",
+          "name": "orders/invoice",
+          "line": 82,
+          "file": "app/views/orders/invoice.html.erb",
+          "rendered": {
+            "name": "orders/_order_details_full",
+            "file": "app/views/orders/_order_details_full.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "orders/_order_details_full"
+      },
+      "user_input": "(Unresolved Model).new.feature_descriptions",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "nl2br escapes the text before adding <br> tags."
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "54cb231905af93376d809465daa3435a865e775ca63e10084bf3bbc55b85cdc6",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/products_controller.rb",
+      "line": 28,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(Product.find_by(:id => params[:id].to_i).path, :status => :moved_permanently)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ProductsController",
+        "method": "redirect_old_url"
+      },
+      "user_input": "Product.find_by(:id => params[:id].to_i).path",
+      "confidence": "High",
+      "cwe_id": [
+        601
+      ],
+      "note": "Redirects to the product path built from its validated slug, always on this site."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 2,
+      "fingerprint": "64a4560ac4268869e2831b4be34cc3e1947e22ce7820301746831e4288a900ee",
+      "check_name": "CrossSiteScripting",
+      "message": "Unescaped model attribute",
+      "file": "app/views/admin/orders/show.html.slim",
+      "line": 33,
+      "link": "https://brakemanscanner.org/docs/warning_types/cross_site_scripting",
+      "code": "nl2br((Unresolved Model).new.feature_descriptions)",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "Admin::OrdersController",
+          "method": "show",
+          "line": 14,
+          "file": "app/controllers/admin/orders_controller.rb",
+          "rendered": {
+            "name": "admin/orders/show",
+            "file": "app/views/admin/orders/show.html.slim"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "admin/orders/show"
+      },
+      "user_input": "(Unresolved Model).new.feature_descriptions",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "nl2br escapes the text before adding <br> tags."
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "a37df79157775b43c934b46f59f6eb125f52502fb75bdacf65c7341cd618939b",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/orders/track.html.erb",
+      "line": 26,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to((Unresolved Model).new.consignment_number, (Unresolved Model).new.tracking_url, :target => \"_blank\", :rel => \"noopener noreferrer\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "OrdersController",
+          "method": "track",
+          "line": 76,
+          "file": "app/controllers/orders_controller.rb",
+          "rendered": {
+            "name": "orders/track",
+            "file": "app/views/orders/track.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "orders/track"
+      },
+      "user_input": "(Unresolved Model).new.tracking_url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "tracking_url is validated as an http(s) URL on Shipment and Courier."
+    },
+    {
+      "warning_type": "Redirect",
+      "warning_code": 18,
+      "fingerprint": "d86d32d6f14b54309f4143a7ed90945a6e0cc6c3e0a9036df506aada3bea601b",
+      "check_name": "Redirect",
+      "message": "Possible unprotected redirect",
+      "file": "app/controllers/concerns/show_page.rb",
+      "line": 28,
+      "link": "https://brakemanscanner.org/docs/warning_types/redirect/",
+      "code": "redirect_to(Page.find_by(:slug => slug).canonical_page.path, :status => :moved_permanently)",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "ShowPage",
+        "method": "show_page"
+      },
+      "user_input": "Page.find_by(:slug => slug).canonical_page.path",
+      "confidence": "High",
+      "cwe_id": [
+        601
+      ],
+      "note": "Redirects to a page path built from its validated slug, always on this site."
+    },
+    {
+      "warning_type": "Command Injection",
+      "warning_code": 14,
+      "fingerprint": "f53b5195de141f1015de16eecfb1e558e7503c059ca30143e5433221d924197e",
+      "check_name": "Execute",
+      "message": "Possible command injection",
+      "file": "lib/pdf/convert_commands/convert_command.rb",
+      "line": 30,
+      "link": "https://brakemanscanner.org/docs/warning_types/command_injection/",
+      "code": "`#{command}`",
+      "render_path": null,
+      "location": {
+        "type": "method",
+        "class": "PDF::ConvertCommands::ConvertCommand",
+        "method": "execute"
+      },
+      "user_input": "command",
+      "confidence": "Medium",
+      "cwe_id": [
+        77
+      ],
+      "note": "Subclasses build the command from app-generated file names, escaped with Shellwords."
+    }
+  ],
+  "brakeman_version": "8.1.1"
+}

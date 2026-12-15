@@ -23,3 +23,24 @@ jobs:
 
       - name: Lint code for consistent style
         run: bundle exec standardrb app spec lib
+
+      - name: Lint ERB templates
+        run: bundle exec erb_lint --lint-all
+
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Scan for security vulnerabilities
+        run: bin/brakeman --no-pager

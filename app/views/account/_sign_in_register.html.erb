@@ -11,7 +11,7 @@
   </div>
   <div>
     <label for="sign_in_password">Password</label>
-    <%= password_field_tag :password, params[:password], class: 'short', required: true, id: "sign_in_password" %>
+    <%= password_field_tag :password, params[:password], class: "short", required: true, id: "sign_in_password" %>
   </div>
   <input type="submit" value="Sign in">
 
@@ -37,7 +37,7 @@
   You will also be able to track your orders and access your previous orders and invoices.
 </p>
 
-<%= form_for(@user, url: account_path, html: { class: "form" }) do |form| %>
+<%= form_for(@user, url: account_path, html: {class: "form"}) do |form| %>
   <%= hidden_field_tag :unsafe_redirect_url, @unsafe_redirect_url %>
 
   <div>

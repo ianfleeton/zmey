@@ -6,10 +6,10 @@
       <input
         name="idempotency_key"
         type="hidden"
-        value="<%= Payments::IdempotencyKey.new %>"/>
+        value="<%= Payments::IdempotencyKey.new %>">
 
-      <input type="hidden" name="use_saved" value="on" />
-      <input type="hidden" name="payment_method_id" value="<%= payment_method.id %>" />
+      <input type="hidden" name="use_saved" value="on">
+      <input type="hidden" name="payment_method_id" value="<%= payment_method.id %>">
 
       <div style="text-align: center">
         <button class="button stripe-button saved-submit">Pay with <%= payment_method %></button>
@@ -24,7 +24,7 @@
       id="idempotency-key"
       name="idempotency_key"
       type="hidden"
-      value="<%= Payments::IdempotencyKey.new %>"/>
+      value="<%= Payments::IdempotencyKey.new %>">
 
     <input id="stripe-name" type="hidden" name="name" value="<%= @order.billing_full_name %>">
     <input type="hidden" name="email" value="<%= @order.email_address %>">
@@ -38,7 +38,7 @@
 
     <% if logged_in? %>
     <label>
-      <input type="checkbox" id="save" name="save" checked /> Save my card for future purchases
+      <input type="checkbox" id="save" name="save" checked> Save my card for future purchases
       <br><small style="color:#999;">When ticked, your card details are stored securely by Stripe. We do not store or transmit them.</small>
     </label>
     <% end %>
@@ -53,7 +53,7 @@
 <% end %>
 <script>
 function stripeReadyHandler() {
-  var stripe = Stripe('<%= j Rails.application.credentials.stripe_publishable_key %>');
+  var stripe = Stripe(<%== Rails.application.credentials.stripe_publishable_key.to_json %>);
   var elements = stripe.elements();
 
   // Custom styling can be passed to options when creating an Element.
@@ -66,7 +66,7 @@ function stripeReadyHandler() {
   };
 
   var value = {
-    postalCode: '<%= j @order.billing_postcode %>'
+    postalCode: <%== @order.billing_postcode.to_json %>
   };
 
   // Create an instance of the card Element
@@ -98,7 +98,7 @@ function stripeReadyHandler() {
       var paymentMethodId = event.target.querySelector('input[name="payment_method_id"]').value;
 
       // Send paymentMethodId to server
-      fetch('<%= payments_stripe_payment_intents_path %>', {
+      fetch(<%== payments_stripe_payment_intents_path.to_json %>, {
         method: 'POST',
         headers: {
           'Accept': 'application/json',
@@ -154,7 +154,7 @@ function stripeReadyHandler() {
         reEnableSubmitButtons();
       } else {
         // Send paymentMethod.id to server
-        fetch('<%= payments_stripe_payment_intents_path %>', {
+        fetch(<%== payments_stripe_payment_intents_path.to_json %>, {
           method: 'POST',
           headers: {
             'Accept': 'application/json',
@@ -187,7 +187,7 @@ function stripeReadyHandler() {
       handleAction(response);
     } else {
       // Show success message
-      window.location = '<%= receipt_orders_path %>';
+      window.location = <%== receipt_orders_path.to_json %>;
     }
   }
 
@@ -203,7 +203,7 @@ function stripeReadyHandler() {
       } else {
         // The card action has been handled
         // The PaymentIntent can be confirmed again on the server
-        fetch('<%= payments_stripe_payment_intents_path %>', {
+        fetch(<%== payments_stripe_payment_intents_path.to_json %>, {
           method: 'POST',
           headers: {
             'Accept': 'application/json',

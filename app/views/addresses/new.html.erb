@@ -1,4 +1,4 @@
-<h1><%= t('.heading') %></h1>
+<h1><%= t(".heading") %></h1>
 <div class="form">
 
 <% if @address.errors.any? %>
@@ -13,10 +13,8 @@
   </div>
 <% end %>
 
-
-
 <%= form_for(@address) do |f| %>
-  <%= render partial: 'form', object: f %>
+  <%= render partial: "form", object: f %>
   <%= submit_tag "Save" %>
 <% end %>
 </div>

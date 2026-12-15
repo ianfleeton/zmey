@@ -5,6 +5,6 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', '<%= website.google_analytics_code %>', {'transport_type': 'beacon'});
+  gtag('config', <%== website.google_analytics_code.to_json %>, {'transport_type': 'beacon'});
 </script>
 <% end -%>

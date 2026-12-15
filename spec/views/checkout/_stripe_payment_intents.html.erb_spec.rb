@@ -28,7 +28,7 @@ RSpec.describe "checkout/_stripe_payment_intents.html.erb", type: :view do
 
   it "uses the configured publishable key" do
     render
-    expect(rendered).to include "Stripe('pk_test_configured')"
+    expect(rendered).to include 'Stripe("pk_test_configured")'
     expect(rendered).not_to match(/pk_(live|test)_(?!configured)/)
   end
 end

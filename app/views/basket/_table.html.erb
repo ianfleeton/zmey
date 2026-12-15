@@ -105,7 +105,7 @@
           </div>
         </td>
         <td class="weight">
-          <%= item.weight.round(2) %><span class="kg"><%= "&nbsp;kg".html_safe %></span>
+          <%= item.weight.round(2) %><span class="kg">&nbsp;kg</span>
         </td>
         <td class="price"><%= formatted_price(item.product_price_ex_vat) %></td>
         <td class="price"><%= formatted_price(item.line_total(false)) %></td>

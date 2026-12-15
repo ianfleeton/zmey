@@ -2,7 +2,7 @@
 
 <p>
   <%= new_button [:admin, Product] %>
-  <%= link_to t(".export"), csv_admin_export_index_path(class_name: "Product"), class: "btn btn-outline-secondary", data: { turbolinks: "false" } %>
+  <%= link_to t(".export"), csv_admin_export_index_path(class_name: "Product"), class: "btn btn-outline-secondary", data: {turbolinks: "false"} %>
 </p>
 
 <% if @products.empty? %>

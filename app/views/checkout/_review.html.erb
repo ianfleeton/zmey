@@ -8,7 +8,7 @@
   <%= link_to "edit details", checkout_details_path %>
 <% end %>
 <p>
-  <%= "#{h(session[:name])}<br>#{h(session[:email])}<br>t: #{h(session[:phone])}<br>m: #{h(session[:mobile])}".html_safe %>
+  <%= safe_join([session[:name], session[:email], "t: #{session[:phone]}", "m: #{session[:mobile]}"], tag.br) %>
 </p>
 
 <h3>Billing address</h3>
@@ -50,20 +50,20 @@
     <h3>Delivery</h3>
     <p>Your delivery date is:</p>
   <% else %>
-    <% # TODO: use delivery date estimator %>
+# TODO: use delivery date estimator %>
     <% d_date = Date.current + 1.week %>
     <h3>Estimated delivery</h3>
     <p>Your estimated delivery date is:</p>
   <% end %>
   <p>
-    <strong><%= "#{d_date.strftime("%A #{d_date.day.ordinalize} %B, %Y")} #{ @order.am_delivery? ? '(AM)' : ''}" %></strong>
+    <strong><%= "#{d_date.strftime("%A #{d_date.day.ordinalize} %B, %Y")} #{"(AM)" if @order.am_delivery?}" %></strong>
   </p>
   <p>
     This is based on your order being fully completed and payment received. Your actual delivery date will be confirmed by email when your goods are dispatched.
   </p>
 <% else %>
   <h3>Collecting your order</h3>
-  <% # TODO: Add map %>
+# TODO: Add map %>
   <p><strong>You have chosen to collect your order. Our collection address is:</strong></p>
   <p>
     (Address)

@@ -89,10 +89,13 @@ group :development, :test do
 
   # Standard - Ruby style guide, linter, and formatter
   gem "standard"
+
+  # Lints ERB templates
+  gem "erb_lint", require: false
 end
 
 group :development do
-  gem "brakeman", "~> 8.0.5"
+  gem "brakeman", "~> 8.1"
 
   gem "guard-rspec", require: false
 

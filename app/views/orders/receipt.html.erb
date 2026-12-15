@@ -1,7 +1,7 @@
 <% content_for(
-  :title,
-  t(".title", order_number: @order.order_number, website: website)
-) %>
+     :title,
+     t(".title", order_number: @order.order_number, website: website)
+   ) %>
 <h1>Checkout</h1>
 <%= render partial: "checkout/progress", locals: {step: 6} %>
 

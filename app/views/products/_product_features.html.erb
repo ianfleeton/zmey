@@ -5,7 +5,7 @@
     <%= feature.name %>:
     <% case feature.ui_type
     when Feature::TEXT_FIELD %>
-      <input type="text" name="feature[<%= feature.id %>]" />
+      <input type="text" name="feature[<%= feature.id %>]">
     <% when Feature::DROP_DOWN %>
       <select name="feature[<%= feature.id %>]">
         <option value="">-- Choose --</option>
@@ -16,7 +16,7 @@
     <% when Feature::RADIO_BUTTONS %>
       <% feature.choices.each do |choice| %>
       <label>
-        <%= radio_button_tag "feature[#{feature.id}]", choice.id  %>
+        <%= radio_button_tag "feature[#{feature.id}]", choice.id %>
         <%= choice.name %>
       </label>
       <% end %>

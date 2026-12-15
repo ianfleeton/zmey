@@ -14,7 +14,7 @@
       <br><small><%= nl2br(item.feature_descriptions) %></small>
       <% end %>
     </td>
-    <td style="border-bottom:1px solid #DDD" width="15%" bgcolor="#fff" align="right"><%= formatted_price(item.product_price ) %></td>
+    <td style="border-bottom:1px solid #DDD" width="15%" bgcolor="#fff" align="right"><%= formatted_price(item.product_price) %></td>
     <td style="border-bottom:1px solid #DDD" width="15%" bgcolor="#fff" align="right"><%= formatted_price(item.product_price * item.quantity) %></td>
   </tr>
   <% end %>

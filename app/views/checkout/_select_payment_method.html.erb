@@ -2,20 +2,20 @@
 
 <% if website.accept_payment_on_account? -%>
 <%= form_tag(on_account_payments_path) do %>
-  <%= submit_tag t('.place_order_on_account') %>
+  <%= submit_tag t(".place_order_on_account") %>
 <% end %>
 <% end -%>
 
 <% if website.sage_pay_active? -%>
-<%= render 'sage_pay' %>
+<%= render "sage_pay" %>
 <% end -%>
 
 <% if website.paypal_active? -%>
-<%= render 'paypal' %>
+<%= render "paypal" %>
 <% end -%>
 
 <% if website.yorkshire_payments_active? -%>
-<%= render 'yorkshire_payments' %>
+<%= render "yorkshire_payments" %>
 <% end -%>
 
 <% if website.cardsave_active? -%>
@@ -62,35 +62,35 @@
     <code>callbackPW</code> is neither displayed nor verified in this test mode.</p>
   <form action="/payments/rbs_worldpay_callback" method="post">
     <div>
-      <input type="submit" value="Skip WorldPay payment" />
+      <input type="submit" value="Skip WorldPay payment">
     </div>
     <div>
       <label>instId</label>:<br>
-      <input type="text" name="instId" value="<%= website.worldpay_installation_id %>" />
+      <input type="text" name="instId" value="<%= website.worldpay_installation_id %>">
     </div>
     <div>
       <label>cartId</label>:<br>
-      <input type="text" name="cartId" value="<%= @order.order_number %>" />
+      <input type="text" name="cartId" value="<%= @order.order_number %>">
     </div>
     <div>
       <label>desc</label>:<br>
-      <input type="text" name="desc" value="Web purchase" />
+      <input type="text" name="desc" value="Web purchase">
     </div>
     <div>
       <label>amount</label>:<br>
-      <input type="text" name="amount" value="<%= @order.total %>" />
+      <input type="text" name="amount" value="<%= @order.total %>">
     </div>
     <div>
       <label>currency</label>:<br>
-      <input type="text" name="currency" value="GBP" />
+      <input type="text" name="currency" value="GBP">
     </div>
     <div>
       <label>testMode</label>:<br>
-      <input type="text" name="testMode" value="100" />
+      <input type="text" name="testMode" value="100">
     </div>
     <div>
       <label>name</label>:<br>
-      <input type="text" name="name" value="<%= @order.delivery_full_name %>" />
+      <input type="text" name="name" value="<%= @order.delivery_full_name %>">
     </div>
     <div>
       <label>address</label>:<br>
@@ -98,64 +98,63 @@
     </div>
     <div>
       <label>postcode</label>:<br>
-      <input type="text" name="postcode" value="<%= @order.delivery_postcode %>" />
+      <input type="text" name="postcode" value="<%= @order.delivery_postcode %>">
     </div>
     <div>
       <label>country</label>:<br>
-      <input type="text" name="country" value="<%= @order.delivery_country.iso_3166_1_alpha_2 %>" />
+      <input type="text" name="country" value="<%= @order.delivery_country.iso_3166_1_alpha_2 %>">
     </div>
     <div>
       <label>tel</label>:<br>
-      <input type="text" name="tel" value="" />
+      <input type="text" name="tel" value="">
     </div>
     <div>
       <label>fax</label>:<br>
-      <input type="text" name="fax" value="" />
+      <input type="text" name="fax" value="">
     </div>
     <div>
       <label>email</label>:<br>
-      <input type="text" name="email" value="<%= @order.email_address %>" />
+      <input type="text" name="email" value="<%= @order.email_address %>">
     </div>
     <div>
       <label>transId</label>:<br>
-      <input type="text" name="transId" value="SKIPPED" />
+      <input type="text" name="transId" value="SKIPPED">
     </div>
     <div>
       <label>transStatus</label>:<br>
-      <input type="text" name="transStatus" value="Y" />
+      <input type="text" name="transStatus" value="Y">
     </div>
     <div>
       <label>transTime</label>:<br>
-      <input type="text" name="transTime" value="SKIPPED" />
+      <input type="text" name="transTime" value="SKIPPED">
     </div>
     <div>
       <label>rawAuthMessage</label>:<br>
-      <input type="text" name="rawAuthMessage" value="SKIPPED" />
+      <input type="text" name="rawAuthMessage" value="SKIPPED">
     </div>
     <div>
-      <input type="submit" value="Skip WorldPay payment" />
+      <input type="submit" value="Skip WorldPay payment">
     </div>
   </form>
   <% else -%>
-<form action="https://secure<%= (website.worldpay_test_mode? ? '-test' : '') %>.worldpay.com/wcc/purchase" method="post">
-<input type="hidden" name="cartId" value="<%= @order.order_number %>" />
-<input type="hidden" value="<%= website.worldpay_installation_id %>" name="instId" />
-<input type="hidden" value="<%= @order.total %>" name="amount" />
-<input type="hidden" value="Web purchase" name="desc" />
-<input type="hidden" value="GBP" name="currency" />
+<form action="https://secure<%= (website.worldpay_test_mode? ? "-test" : "") %>.worldpay.com/wcc/purchase" method="post">
+<input type="hidden" name="cartId" value="<%= @order.order_number %>">
+<input type="hidden" value="<%= website.worldpay_installation_id %>" name="instId">
+<input type="hidden" value="<%= @order.total %>" name="amount">
+<input type="hidden" value="Web purchase" name="desc">
+<input type="hidden" value="GBP" name="currency">
 <% if website.worldpay_test_mode? -%>
-<input type="hidden" value="100" name="testMode" />
+<input type="hidden" value="100" name="testMode">
 <% end -%>
-<input type="hidden" value="<%= @order.delivery_full_name %>" name="name" />
+<input type="hidden" value="<%= @order.delivery_full_name %>" name="name">
 
+<input type="hidden" value="<%= address_for_worldpay(@order.delivery_address) %>" name="address">
+<input type="hidden" value="<%= @order.delivery_postcode %>" name="postcode">
+<input type="hidden" value="<%= @order.delivery_country.iso_3166_1_alpha_2 %>" name="country">
+<input type="hidden" name="tel" value="<%= @order.delivery_phone_number %>">
+<input type="hidden" value="<%= @order.email_address %>" name="email">
 
-<input type="hidden" value="<%= address_for_worldpay(@order.delivery_address) %>" name="address" />
-<input type="hidden" value="<%= @order.delivery_postcode %>" name="postcode" />
-<input type="hidden" value="<%= @order.delivery_country.iso_3166_1_alpha_2 %>" name="country" />
-<input type="hidden" name="tel" value="<%= @order.delivery_phone_number %>" />
-<input type="hidden" value="<%= @order.email_address %>" name="email" />
-
-<input type="submit" class="button" value="Proceed to WorldPay" />
+<input type="submit" class="button" value="Proceed to WorldPay">
 </form>
   <% end -%>
 </div><!--#pay_by_worldpay-->
