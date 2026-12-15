@@ -41,6 +41,18 @@ class OrderNotifier < ActionMailer::Base
     )
   end
 
+  # Tells the customer about a refund, recorded as a negative payment.
+  def payment_refund(website, order, payment)
+    @website = website
+    @order = order
+    @payment = payment
+    mail(
+      to: order.email_address,
+      subject: "#{website.name}: refund for order #{order.order_number}",
+      from: website.email_address
+    )
+  end
+
   def admin_waiting_for_payment(website, order)
     recipients = [website.email_address]
     @website = website

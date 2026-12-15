@@ -1,7 +1,12 @@
 = page_header t('.heading', order_number: @payment.order.order_number)
 
+p= t('.limits_html', max: formatted_gbp_price(Orders::PaymentPolicy.new(@payment.order).max_payment), refund: formatted_gbp_price(-Orders::PaymentPolicy.new(@payment.order).min_payment))
+
 = bootstrap_form_for [:admin, @payment] do |f|
   = f.hidden_field :order_id
   = f.select :service_provider, OfflinePaymentMethod.order(:name), { prompt: t('.choose_method') }, required: true, label: t('.payment_method')
-  = f.text_field :amount, required: true
+  = f.text_field :amount, required: true, help: t('.amount_help')
+  = check_box_tag :send_refund_email, "1", params[:send_refund_email] == "1", class: "form-check-input"
+  = label_tag :send_refund_email, t('.send_refund_email'), class: "form-check-label ms-1"
+  p
   = f.submit t('.save')

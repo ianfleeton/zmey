@@ -3,6 +3,14 @@
 
 en:
   activerecord:
+    errors:
+      models:
+        payment:
+          attributes:
+            amount:
+              more_than_outstanding: "can't be more than the %{max} outstanding"
+              refund_more_than_paid: "can't refund more than the %{max} paid"
+              zero: "can't be zero"
     attributes:
       address:
         label: "Label to use in dropdown menu"
@@ -230,10 +238,13 @@ en:
         heading: "New shortcut"
     payments:
       new:
+        amount_help: "Enter a refund as a negative amount."
         choose_method: "Choose method"
         heading: "Add Payment for Order %{order_number}"
+        limits_html: "Up to <strong>%{max}</strong> is outstanding. Refunds can be up to <strong>%{refund}</strong>."
         payment_method: "Payment method"
         save: "Save"
+        send_refund_email: "Email the customer about a refund"
     posts:
       edit:
         heading: "Edit Post"

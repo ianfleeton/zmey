@@ -8,6 +8,7 @@ table.table.table-bordered
       th Provider
       th Transaction ID
       th Message
+      th Taken by
   tbody
     - payments.each do |payment|
       tr class="#{payment.accepted? ? 'alert-success' : 'alert-danger'}"
@@ -16,3 +17,4 @@ table.table.table-bordered
         td= payment.service_provider
         td= payment.transaction_id
         td= payment.raw_auth_message
+        td= payment.administrator&.email

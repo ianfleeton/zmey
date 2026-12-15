@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_100000) do
   create_table "additional_products", force: :cascade do |t|
     t.integer "additional_product_id", null: false
     t.datetime "created_at", precision: nil
@@ -421,6 +421,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
   create_table "payments", force: :cascade do |t|
     t.boolean "accepted"
     t.string "address"
+    t.integer "administrator_id"
     t.decimal "amount", precision: 10, scale: 2, null: false
     t.boolean "apple_pay", default: false, null: false
     t.string "cart_id"
@@ -443,6 +444,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
     t.string "transaction_status"
     t.string "transaction_time"
     t.datetime "updated_at", precision: nil
+    t.index ["administrator_id"], name: "index_payments_on_administrator_id"
   end
 
   create_table "permutations", force: :cascade do |t|
@@ -713,6 +715,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
   add_foreign_key "discount_uses", "orders"
   add_foreign_key "location_orders_exceeded_entries", "locations"
   add_foreign_key "pages", "pages", column: "canonical_page_id"
+  add_foreign_key "payments", "administrators"
   add_foreign_key "product_groups", "locations"
   add_foreign_key "shipments", "couriers"
   add_foreign_key "slug_histories", "pages"

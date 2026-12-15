@@ -1,0 +1,7 @@
+<%= @order.billing_full_name %>
+
+We have refunded <%= formatted_gbp_price(-@payment.amount) %> for your order <%= @order.order_number %> at <%= @website.name %>.
+
+Depending on your bank, it can take a few working days to reach your account.
+
+<%= @website.name %>

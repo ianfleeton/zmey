@@ -4,6 +4,8 @@ class Payment < ApplicationRecord
 
   # Associations
   belongs_to :order, optional: true
+  # Who recorded the payment, for payments taken in the admin area.
+  belongs_to :administrator, optional: true
 
   # ActiveRecord callbacks
   before_save :cancel_double_paypal_payments
