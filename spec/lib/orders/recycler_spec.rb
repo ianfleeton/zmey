@@ -36,6 +36,32 @@ module Orders
             end
           end
 
+          it "deletes discount uses, which are rebuilt from the basket" do
+            order.discount_uses.create!(discount: FactoryBot.create(:discount))
+            expect(subject.discount_uses.count).to eq 0
+          end
+
+          context "when created more than 21 days ago" do
+            let(:order) do
+              FactoryBot.create(:order, :unpaid, status:, paid_on:, created_at: 22.days.ago)
+            end
+
+            it "is new" do
+              expect(subject.new_record?).to eq true
+            end
+          end
+
+          context "when part of it has been paid" do
+            before do
+              Payment.create!(order: order, amount: 0.5, accepted: true, service_provider: "Cheque")
+              order.update_columns(status: Enums::PaymentStatus::WAITING_FOR_PAYMENT)
+            end
+
+            it "is new" do
+              expect(subject.new_record?).to eq true
+            end
+          end
+
           context "when order has been paid and later refunded" do
             let(:paid_on) { Date.current }
             it "is new" do
