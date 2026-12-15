@@ -2,7 +2,7 @@
 
 <% if logged_in? %>
   <% Payments::StripeCustomer.new(current_user).payment_methods.each do |payment_method| %>
-    <%= form_tag(payments_stripe_charges_path, method: :post, id: "saved-form", class: "saved-form stripe-form") do %>
+    <%= form_tag(payments_stripe_payment_intents_path, method: :post, class: "saved-form stripe-form") do %>
       <input
         name="idempotency_key"
         type="hidden"
@@ -102,7 +102,7 @@ function stripeReadyHandler() {
       var paymentMethodId = event.target.querySelector('input[name="payment_method_id"]').value;
 
       // Send paymentMethodId to server
-      fetch('/payments/stripe/payment_intents', {
+      fetch('<%= payments_stripe_payment_intents_path %>', {
         method: 'POST',
         headers: {
           'Accept': 'application/json',
@@ -158,7 +158,7 @@ function stripeReadyHandler() {
         reEnableSubmitButtons();
       } else {
         // Send paymentMethod.id to server
-        fetch('/payments/stripe/payment_intents', {
+        fetch('<%= payments_stripe_payment_intents_path %>', {
           method: 'POST',
           headers: {
             'Accept': 'application/json',
@@ -207,7 +207,7 @@ function stripeReadyHandler() {
       } else {
         // The card action has been handled
         // The PaymentIntent can be confirmed again on the server
-        fetch('/payments/stripe/payment_intents', {
+        fetch('<%= payments_stripe_payment_intents_path %>', {
           method: 'POST',
           headers: {
             'Accept': 'application/json',
