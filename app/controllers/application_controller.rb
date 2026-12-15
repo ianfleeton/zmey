@@ -139,7 +139,7 @@ class ApplicationController < ActionController::Base
 
     NotFoundPath.record(path: path, referer: request.referer)
   rescue => e
-    Rails.logger.error("Could not record 404 for #{path}: #{e.class}: #{e.message}")
+    Rails.error.report(e, handled: true, context: {path: path})
   end
 
   def initialize_page_defaults

@@ -29,7 +29,7 @@ class Webhook < ApplicationRecord
         end
       end
     rescue => e
-      logger.warn(e)
+      Rails.error.report(e, handled: true, severity: :warning, context: {webhook_id: id, url: url})
     end
   end
 

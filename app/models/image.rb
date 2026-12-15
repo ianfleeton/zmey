@@ -58,7 +58,7 @@ class Image < ApplicationRecord
         image = send(:"size_#{method}", original_image, size)
         image.convert(format).call(destination: path)
       rescue => e
-        Rails.logger.warn("Image processing error: #{e}")
+        Rails.error.report(e, handled: true, severity: :warning, context: {image_id: id, path: path})
         return nil
       end
     end

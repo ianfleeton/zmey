@@ -179,7 +179,7 @@ module Payments
       charge = ::Stripe::Charge.retrieve(charge) if charge.is_a?(String)
       @apple_pay = charge&.to_hash&.dig(:payment_method_details, :card, :wallet, :type) == "apple_pay"
     rescue ::Stripe::StripeError => e
-      Rails.logger.warn("Could not check #{@payment_intent.id} for Apple Pay: #{e.message}")
+      Rails.error.report(e, handled: true, severity: :warning, context: {payment_intent: @payment_intent.id})
       @apple_pay = false
     end
   end

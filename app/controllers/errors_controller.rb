@@ -32,7 +32,7 @@ class ErrorsController < ApplicationController
   end
 
   def render_static_page(exception)
-    Rails.logger.error("Error page failed to render: #{exception.class}: #{exception.message}")
+    Rails.error.report(exception, handled: true, context: {error_page: status})
     render file: Rails.public_path.join("#{status}.html"), layout: false, status: status
   end
 end
