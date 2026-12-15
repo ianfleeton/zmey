@@ -5,6 +5,9 @@ class Shipment < ApplicationRecord
 
   # Validations
   validates_presence_of :order_id
+  # Shown to customers as a link, so only allow web addresses.
+  validates_format_of :tracking_url, with: %r{\Ahttps?://\S+\z}i, allow_blank: true,
+    message: "must start with http:// or https://"
 
   # Delegated methods
   delegate :name, to: :courier, prefix: true

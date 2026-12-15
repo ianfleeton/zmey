@@ -1,6 +1,16 @@
 require "rails_helper"
 
 RSpec.describe Courier, type: :model do
+  describe "tracking_url" do
+    it "allows web addresses" do
+      expect(FactoryBot.build(:courier, tracking_url: "https://track.example/123")).to be_valid
+    end
+
+    it "rejects other schemes" do
+      expect(FactoryBot.build(:courier, tracking_url: "javascript:alert(1)")).not_to be_valid
+    end
+  end
+
   describe "associations" do
     it { should have_many(:shipments).dependent(:restrict_with_error) }
   end

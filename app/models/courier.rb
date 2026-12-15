@@ -9,6 +9,9 @@ class Courier < ApplicationRecord
   # Validations
   validates_presence_of :name
   validates_uniqueness_of :name, case_sensitive: false
+  # A template for links shown to customers, so only allow web addresses.
+  validates_format_of :tracking_url, with: %r{\Ahttps?://\S+\z}i, allow_blank: true,
+    message: "must start with http:// or https://"
 
   def self.collection
     Courier.find_or_create_by(name: COLLECTION)
